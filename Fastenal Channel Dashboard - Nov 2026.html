@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fastenal Channel: In the Door vs POS (data through Nov 2026)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+:root {
+  --color-fg: #1a1a1a; --color-fg-muted: #6b6b6b; --color-bg: #ffffff; --color-panel: #ffffff; --color-border-line: #e3e3e3;
+  --color-ok: #1f8a4c; --color-warn: #b7791f; --color-bad: #c0392b;
+  --font-anthropic-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; --font-anthropic-serif: Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 12px; --cds-font-size-body: 15px; --cds-font-size-heading: 19px; --cds-font-size-title: 30px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 20px; --cds-gap-xl: 30px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px; --cds-radius: 10px;
+  --cds-chart-muted: #c4c4c4; --cds-chart-status-critical: #c0392b; --cds-chart-grid: #ececec; --cds-chart-axis: #bdbdbd; --cds-chart-reference: #8a8a8a;
+  --cds-surface-popover: #ffffff; --cds-border: #dcdcdc; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,.12); --cds-text-secondary: #5f5f5f;
+  --c0: #2f6fb7; --c1: #e8833a; --c2: #3a9a7a; --c3: #8a6bc9; --c4: #c9a227; --c5: #5a5a5a;
+}
+html, body { margin: 0; background: #f6f6f4; }
+#dash-root { max-width: 1280px; margin: 0 auto; padding: 28px 24px 48px; }
+.dash-select { font: inherit; font-size: 13px; padding: 5px 28px 5px 10px; border: 1px solid var(--color-border-line); border-radius: 8px; background-color: var(--color-panel); color: var(--color-fg); max-width: 260px;
+  appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.dash-skeleton { background: linear-gradient(90deg, #f0f0f0, #fafafa, #f0f0f0); border-radius: 8px; }
+@media print { html, body { background: #fff; } }
+</style>
+<script>window.FZ_DATA = {"monthly": [{"month_num": 1, "month": "Jan", "indoor_2025": 10228.0, "indoor_2026": 6666.75, "pos_2026": 12890.4, "gap": -6223.65, "cum_indoor": 6666.75, "cum_pos": 12890.4, "cum_gap": -6223.65, "cum_sell_through": 1.9335, "monthly_sell_through": 1.9335, "active_pos_stores": 18.0, "active_indoor_branches": 12.0, "active_customers": 18.0, "new_customers": 18.0, "new_indoor_branches": 12.0, "new_pos_stores": 18.0, "cum_branches": 12.0, "cum_customers": 18.0, "month_start": "2026-01-01"}, {"month_num": 2, "month": "Feb", "indoor_2025": 16618.0, "indoor_2026": 16636.12, "pos_2026": 12366.96, "gap": 4269.16, "cum_indoor": 23302.87, "cum_pos": 25257.36, "cum_gap": -1954.49, "cum_sell_through": 1.0839, "monthly_sell_through": 0.7434, "active_pos_stores": 23.0, "active_indoor_branches": 18.0, "active_customers": 21.0, "new_customers": 8.0, "new_indoor_branches": 14.0, "new_pos_stores": 10.0, "cum_branches": 26.0, "cum_customers": 26.0, "month_start": "2026-02-01"}, {"month_num": 3, "month": "Mar", "indoor_2025": 7793.0, "indoor_2026": 19029.47, "pos_2026": 18788.31, "gap": 241.16, "cum_indoor": 42332.34, "cum_pos": 44045.67, "cum_gap": -1713.33, "cum_sell_through": 1.0405, "monthly_sell_through": 0.9873, "active_pos_stores": 31.0, "active_indoor_branches": 24.0, "active_customers": 25.0, "new_customers": 10.0, "new_indoor_branches": 11.0, "new_pos_stores": 15.0, "cum_branches": 37.0, "cum_customers": 36.0, "month_start": "2026-03-01"}, {"month_num": 4, "month": "Apr", "indoor_2025": 11049.0, "indoor_2026": 24448.49, "pos_2026": 20193.47, "gap": 4255.02, "cum_indoor": 66780.83, "cum_pos": 64239.14, "cum_gap": 2541.69, "cum_sell_through": 0.9619, "monthly_sell_through": 0.826, "active_pos_stores": 26.0, "active_indoor_branches": 20.0, "active_customers": 27.0, "new_customers": 10.0, "new_indoor_branches": 9.0, "new_pos_stores": 8.0, "cum_branches": 46.0, "cum_customers": 46.0, "month_start": "2026-04-01"}, {"month_num": 5, "month": "May", "indoor_2025": 3961.0, "indoor_2026": 16029.12, "pos_2026": 14415.18, "gap": 1613.94, "cum_indoor": 82809.95, "cum_pos": 78654.32, "cum_gap": 4155.63, "cum_sell_through": 0.9498, "monthly_sell_through": 0.8993, "active_pos_stores": 30.0, "active_indoor_branches": 24.0, "active_customers": 30.0, "new_customers": 10.0, "new_indoor_branches": 13.0, "new_pos_stores": 11.0, "cum_branches": 59.0, "cum_customers": 56.0, "month_start": "2026-05-01"}, {"month_num": 6, "month": "Jun", "indoor_2025": 13801.59, "indoor_2026": 21972.58, "pos_2026": 20131.8, "gap": 1840.78, "cum_indoor": 104782.53, "cum_pos": 98786.12, "cum_gap": 5996.41, "cum_sell_through": 0.9428, "monthly_sell_through": 0.9162, "active_pos_stores": 29.0, "active_indoor_branches": 21.0, "active_customers": 31.0, "new_customers": 7.0, "new_indoor_branches": 7.0, "new_pos_stores": 10.0, "cum_branches": 66.0, "cum_customers": 63.0, "month_start": "2026-06-01"}, {"month_num": 7, "month": "Jul", "indoor_2025": 20022.54, "indoor_2026": 20419.01, "pos_2026": 20834.17, "gap": -415.16, "cum_indoor": 125201.54, "cum_pos": 119620.29, "cum_gap": 5581.25, "cum_sell_through": 0.9554, "monthly_sell_through": 1.0203, "active_pos_stores": 31.0, "active_indoor_branches": 19.0, "active_customers": 31.0, "new_customers": 8.0, "new_indoor_branches": 8.0, "new_pos_stores": 11.0, "cum_branches": 74.0, "cum_customers": 71.0, "month_start": "2026-07-01"}, {"month_num": 8, "month": "Aug", "indoor_2025": 8745.44, "indoor_2026": 27913.64, "pos_2026": 22983.84, "gap": 4929.8, "cum_indoor": 153115.18, "cum_pos": 142604.13, "cum_gap": 10511.05, "cum_sell_through": 0.9314, "monthly_sell_through": 0.8234, "active_pos_stores": 37.0, "active_indoor_branches": 25.0, "active_customers": 38.0, "new_customers": 9.0, "new_indoor_branches": 8.0, "new_pos_stores": 9.0, "cum_branches": 82.0, "cum_customers": 80.0, "month_start": "2026-08-01"}, {"month_num": 9, "month": "Sep", "indoor_2025": 8958.84, "indoor_2026": 51855.64, "pos_2026": 29975.39, "gap": 21880.25, "cum_indoor": 204970.82, "cum_pos": 172579.52, "cum_gap": 32391.3, "cum_sell_through": 0.842, "monthly_sell_through": 0.5781, "active_pos_stores": 36.0, "active_indoor_branches": 24.0, "active_customers": 37.0, "new_customers": 4.0, "new_indoor_branches": 4.0, "new_pos_stores": 5.0, "cum_branches": 86.0, "cum_customers": 84.0, "month_start": "2026-09-01"}, {"month_num": 10, "month": "Oct", "indoor_2025": 10279.84, "indoor_2026": 34335.68, "pos_2026": 39948.44, "gap": -5612.76, "cum_indoor": 239306.5, "cum_pos": 212527.96, "cum_gap": 26778.54, "cum_sell_through": 0.8881, "monthly_sell_through": 1.1635, "active_pos_stores": 39.0, "active_indoor_branches": 28.0, "active_customers": 35.0, "new_customers": 6.0, "new_indoor_branches": 9.0, "new_pos_stores": 6.0, "cum_branches": 95.0, "cum_customers": 90.0, "month_start": "2026-10-01"}, {"month_num": 11, "month": "Nov", "indoor_2025": 8093.35, "indoor_2026": 44450.23, "pos_2026": 47365.43, "gap": -2915.2, "cum_indoor": 283756.73, "cum_pos": 259893.39, "cum_gap": 23863.34, "cum_sell_through": 0.9159, "monthly_sell_through": 1.0656, "active_pos_stores": 41.0, "active_indoor_branches": 33.0, "active_customers": 39.0, "new_customers": 5.0, "new_indoor_branches": 8.0, "new_pos_stores": 7.0, "cum_branches": 103.0, "cum_customers": 95.0, "month_start": "2026-11-01"}], "branches": [{"code": "HRAR", "branch": "HRAR - Harrison, AR", "state": "AR", "indoor_2025": 32321.88, "indoor_ytd": 42408.86, "pos_ytd": 44766.48, "gap": -2357.62, "sell_through": 1.0556, "indoor_months": 7, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 3159.1, "in_feb": 2058.0, "pos_feb": 2989.3, "in_mar": 0, "pos_mar": 2052.9, "in_apr": 7837.43, "pos_apr": 4940.73, "in_may": 6843.0, "pos_may": 4414.5, "in_jun": 0, "pos_jun": 3951.45, "in_jul": 6843.0, "pos_jul": 4972.75, "in_aug": 4785.0, "pos_aug": 5222.3, "in_sep": 6843.0, "pos_sep": 4754.1, "in_oct": 0, "pos_oct": 4105.8, "in_nov": 7199.43, "pos_nov": 4203.55}, {"code": "RMWA", "branch": "RMWA - Redmond, WA", "state": "WA", "indoor_2025": 26946.0, "indoor_ytd": 36808.24, "pos_ytd": 36538.96, "gap": 269.28, "sell_through": 0.9927, "indoor_months": 8, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 3771.6, "in_feb": 6476.4, "pos_feb": 2748.9, "in_mar": 2661.94, "pos_mar": 3697.3, "in_apr": 6171.0, "pos_apr": 5006.16, "in_may": 0, "pos_may": 1053.0, "in_jun": 7124.4, "pos_jun": 3339.0, "in_jul": 861.0, "pos_jul": 4315.5, "in_aug": 6087.9, "pos_aug": 2352.0, "in_sep": 0, "pos_sep": 2338.5, "in_oct": 6048.0, "pos_oct": 3454.5, "in_nov": 1377.6, "pos_nov": 4462.5}, {"code": "DNSC", "branch": "DNSC - Duncan, SC", "state": "SC", "indoor_2025": 0, "indoor_ytd": 34547.04, "pos_ytd": 34535.48, "gap": 11.56, "sell_through": 0.9997, "indoor_months": 11, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 2080.08, "pos_jan": 2080.08, "in_feb": 829.44, "pos_feb": 829.44, "in_mar": 6995.16, "pos_mar": 3083.72, "in_apr": 808.92, "pos_apr": 4432.32, "in_may": 1386.72, "pos_may": 1663.2, "in_jun": 4432.32, "pos_jun": 2769.12, "in_jul": 1386.72, "pos_jul": 1386.72, "in_aug": 6355.8, "pos_aug": 5546.88, "in_sep": 2236.68, "pos_sep": 3879.36, "in_oct": 5261.76, "pos_oct": 4432.32, "in_nov": 2773.44, "pos_nov": 4432.32}, {"code": "SPRI", "branch": "SPRI - Springfield, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 24981.3, "pos_ytd": 12919.27, "gap": 12062.03, "sell_through": 0.5172, "indoor_months": 3, "pos_months": 4, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 354.2, "pos_may": 354.2, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 16477.1, "pos_sep": 177.1, "in_oct": 0, "pos_oct": 4400.99, "in_nov": 8150.0, "pos_nov": 7986.98}, {"code": "HBAL", "branch": "HBAL - Huntsville, AL", "state": "AL", "indoor_2025": 1846.72, "indoor_ytd": 11277.36, "pos_ytd": 10514.94, "gap": 762.42, "sell_through": 0.9324, "indoor_months": 9, "pos_months": 10, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 1633.92, "pos_jan": 478.8, "in_feb": 1793.4, "pos_feb": 1234.86, "in_mar": 516.6, "pos_mar": 1375.5, "in_apr": 1276.8, "pos_apr": 0, "in_may": 516.6, "pos_may": 1687.0, "in_jun": 1276.8, "pos_jun": 1234.86, "in_jul": 2222.68, "pos_jul": 1413.42, "in_aug": 0, "pos_aug": 478.8, "in_sep": 1402.16, "pos_sep": 970.2, "in_oct": 0, "pos_oct": 1162.7, "in_nov": 638.4, "pos_nov": 478.8}, {"code": "COMO", "branch": "COMO - Columbia, MO", "state": "MO", "indoor_2025": 0, "indoor_ytd": 10082.66, "pos_ytd": 7635.57, "gap": 2447.09, "sell_through": 0.7573, "indoor_months": 4, "pos_months": 5, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 4480.0, "pos_jul": 2040.0, "in_aug": 0, "pos_aug": 1080.0, "in_sep": 4854.22, "pos_sep": 1360.0, "in_oct": 374.22, "pos_oct": 2286.08, "in_nov": 374.22, "pos_nov": 869.49}, {"code": "SPOH", "branch": "SPOH - Miamisburg, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 18419.0, "pos_ytd": 21189.96, "gap": -2770.96, "sell_through": 1.1504, "indoor_months": 3, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Drawing down", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 8150.0, "pos_sep": 3586.0, "in_oct": 7824.0, "pos_oct": 9942.98, "in_nov": 2445.0, "pos_nov": 7660.98}, {"code": "EYIN", "branch": "EYIN - Indianapolis, IN", "state": "IN", "indoor_2025": 0, "indoor_ytd": 7319.7, "pos_ytd": 7319.7, "gap": 0, "sell_through": 1.0, "indoor_months": 5, "pos_months": 5, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 1151.7, "pos_mar": 1151.7, "in_apr": 1731.9, "pos_apr": 1731.9, "in_may": 0, "pos_may": 0, "in_jun": 1160.0, "pos_jun": 1160.0, "in_jul": 290.0, "pos_jul": 0, "in_aug": 0, "pos_aug": 290.0, "in_sep": 2986.1, "pos_sep": 2986.1, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CJMX", "branch": "CJMX - Ciudad Juarez, MX", "state": "MX", "indoor_2025": 2352.0, "indoor_ytd": 7408.8, "pos_ytd": 6842.85, "gap": 565.95, "sell_through": 0.9236, "indoor_months": 6, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 514.5, "in_feb": 1234.8, "pos_feb": 514.5, "in_mar": 1234.8, "pos_mar": 874.65, "in_apr": 0, "pos_apr": 668.85, "in_may": 0, "pos_may": 257.25, "in_jun": 1234.8, "pos_jun": 720.3, "in_jul": 0, "pos_jul": 720.3, "in_aug": 1234.8, "pos_aug": 771.75, "in_sep": 1234.8, "pos_sep": 823.2, "in_oct": 0, "pos_oct": 308.7, "in_nov": 1234.8, "pos_nov": 668.85}, {"code": "MSAZ", "branch": "MSAZ - Chandler, AZ", "state": "AZ", "indoor_2025": 6057.8, "indoor_ytd": 8044.52, "pos_ytd": 8563.96, "gap": -519.44, "sell_through": 1.0646, "indoor_months": 8, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 340.63, "in_feb": 716.08, "pos_feb": 780.6, "in_mar": 0, "pos_mar": 496.31, "in_apr": 1010.95, "pos_apr": 714.41, "in_may": 667.08, "pos_may": 538.73, "in_jun": 1844.8, "pos_jun": 777.61, "in_jul": 0, "pos_jul": 942.76, "in_aug": 382.54, "pos_aug": 859.78, "in_sep": 333.54, "pos_sep": 723.51, "in_oct": 1216.39, "pos_oct": 1141.95, "in_nov": 1873.14, "pos_nov": 1247.67}, {"code": "MPPA", "branch": "MPPA - Mt Pleasant, PA", "state": "PA", "indoor_2025": 0, "indoor_ytd": 4852.4, "pos_ytd": 4852.4, "gap": 0, "sell_through": 1.0, "indoor_months": 5, "pos_months": 5, "last_indoor_month": "Jun", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 504.0, "pos_feb": 0, "in_mar": 504.0, "pos_mar": 403.2, "in_apr": 1462.4, "pos_apr": 0, "in_may": 1802.0, "pos_may": 907.2, "in_jun": 580.0, "pos_jun": 2054.8, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 580.0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 907.2}, {"code": "ROMN", "branch": "ROMN - Saint Paul, MN", "state": "MN", "indoor_2025": 0, "indoor_ytd": 14350.9, "pos_ytd": 10020.14, "gap": 4330.76, "sell_through": 0.6982, "indoor_months": 4, "pos_months": 4, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 1657.2, "pos_aug": 883.4, "in_sep": 2768.8, "pos_sep": 2302.55, "in_oct": 3505.5, "pos_oct": 2113.3, "in_nov": 6419.4, "pos_nov": 4720.89}, {"code": "MCFL", "branch": "MCFL - Palm Bay, FL", "state": "FL", "indoor_2025": 3515.0, "indoor_ytd": 3630.0, "pos_ytd": 3584.71, "gap": 45.29, "sell_through": 0.9875, "indoor_months": 7, "pos_months": 11, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 907.5, "pos_jan": 544.51, "in_feb": 0, "pos_feb": 431.07, "in_mar": 363.0, "pos_mar": 226.89, "in_apr": 0, "pos_apr": 68.07, "in_may": 726.0, "pos_may": 340.32, "in_jun": 544.5, "pos_jun": 726.01, "in_jul": 544.5, "pos_jul": 272.25, "in_aug": 0, "pos_aug": 431.08, "in_sep": 363.0, "pos_sep": 113.44, "in_oct": 181.5, "pos_oct": 294.94, "in_nov": 0, "pos_nov": 136.13}, {"code": "WFMN", "branch": "WFMN - Rochester, MN", "state": "MN", "indoor_2025": 5119.5, "indoor_ytd": 3831.25, "pos_ytd": 4368.49, "gap": -537.24, "sell_through": 1.1402, "indoor_months": 8, "pos_months": 11, "last_indoor_month": "Oct", "flag": "Drawing down", "end_customers": null, "status": "Returning", "in_jan": 48.75, "pos_jan": 320.84, "in_feb": 500.0, "pos_feb": 377.65, "in_mar": 528.75, "pos_mar": 430.26, "in_apr": 0, "pos_apr": 299.04, "in_may": 507.5, "pos_may": 359.14, "in_jun": 548.75, "pos_jun": 377.65, "in_jul": 0, "pos_jul": 408.49, "in_aug": 790.0, "pos_aug": 455.16, "in_sep": 97.5, "pos_sep": 448.65, "in_oct": 810.0, "pos_oct": 458.53, "in_nov": 0, "pos_nov": 433.08}, {"code": "ANPA", "branch": "ANPA - Allentown, PA", "state": "PA", "indoor_2025": 0, "indoor_ytd": 3396.25, "pos_ytd": 3741.5, "gap": -345.25, "sell_through": 1.1017, "indoor_months": 11, "pos_months": 10, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 202.5, "pos_jan": 0, "in_feb": 542.5, "pos_feb": 473.75, "in_mar": 473.75, "pos_mar": 336.25, "in_apr": 137.5, "pos_apr": 323.25, "in_may": 412.5, "pos_may": 447.75, "in_jun": 137.5, "pos_jun": 345.5, "in_jul": 405.0, "pos_jul": 431.0, "in_aug": 202.5, "pos_aug": 202.5, "in_sep": 271.25, "pos_sep": 319.5, "in_oct": 206.25, "pos_oct": 529.5, "in_nov": 405.0, "pos_nov": 332.5}, {"code": "AWME", "branch": "AWME - Auburn, ME", "state": "ME", "indoor_2025": 3083.5, "indoor_ytd": 3018.75, "pos_ytd": 3475.62, "gap": -456.87, "sell_through": 1.1513, "indoor_months": 9, "pos_months": 11, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 247.01, "in_feb": 243.75, "pos_feb": 211.42, "in_mar": 220.0, "pos_mar": 253.41, "in_apr": 733.75, "pos_apr": 391.45, "in_may": 0, "pos_may": 286.91, "in_jun": 360.0, "pos_jun": 327.72, "in_jul": 220.0, "pos_jul": 312.72, "in_aug": 292.5, "pos_aug": 326.14, "in_sep": 646.25, "pos_sep": 452.16, "in_oct": 117.5, "pos_oct": 298.39, "in_nov": 185.0, "pos_nov": 368.29}, {"code": "LGCO", "branch": "LGCO - Longmont, CO", "state": "CO", "indoor_2025": 0, "indoor_ytd": 3737.75, "pos_ytd": 2800.05, "gap": 937.7, "sell_through": 0.7491, "indoor_months": 5, "pos_months": 4, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 115.5, "pos_jul": 0, "in_aug": 1746.2, "pos_aug": 924.0, "in_sep": 387.5, "pos_sep": 658.75, "in_oct": 1101.05, "pos_oct": 829.8, "in_nov": 387.5, "pos_nov": 387.5}, {"code": "MCMX", "branch": "MCMX - Mexicali, MX", "state": "MX", "indoor_2025": 0, "indoor_ytd": 2127.16, "pos_ytd": 0, "gap": 2127.16, "sell_through": 0.0, "indoor_months": 3, "pos_months": 0, "last_indoor_month": "Sep", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 607.76, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 607.76, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 911.64, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "KEFL", "branch": "KEFL - Kennedy Space Center, FL", "state": "FL", "indoor_2025": 0, "indoor_ytd": 2803.5, "pos_ytd": 2803.5, "gap": 0, "sell_through": 1.0, "indoor_months": 3, "pos_months": 4, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 1512.0, "pos_jul": 1159.2, "in_aug": 352.8, "pos_aug": 441.0, "in_sep": 0, "pos_sep": 44.1, "in_oct": 0, "pos_oct": 0, "in_nov": 938.7, "pos_nov": 1159.2}, {"code": "LTNH", "branch": "LTNH - Littleton, NH", "state": "NH", "indoor_2025": 0, "indoor_ytd": 2230.0, "pos_ytd": 1959.21, "gap": 270.79, "sell_through": 0.8786, "indoor_months": 4, "pos_months": 8, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 557.5, "pos_jan": 278.75, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 278.75, "in_apr": 0, "pos_apr": 0, "in_may": 557.5, "pos_may": 0, "in_jun": 0, "pos_jun": 278.75, "in_jul": 0, "pos_jul": 238.93, "in_aug": 557.5, "pos_aug": 39.82, "in_sep": 0, "pos_sep": 326.54, "in_oct": 0, "pos_oct": 230.96, "in_nov": 557.5, "pos_nov": 286.71}, {"code": "RVOH", "branch": "RVOH - Akron, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 1337.7, "pos_ytd": 1337.7, "gap": 0, "sell_through": 1.0, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 51.45, "pos_jan": 51.45, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 1286.25, "pos_aug": 0, "in_sep": 0, "pos_sep": 1286.25, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CBMO", "branch": "CBMO - Columbia, MO", "state": "MO", "indoor_2025": 3170.3, "indoor_ytd": 1309.0, "pos_ytd": 977.55, "gap": 331.45, "sell_through": 0.7468, "indoor_months": 4, "pos_months": 6, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 0, "in_feb": 154.35, "pos_feb": 154.35, "in_mar": 0, "pos_mar": 0, "in_apr": 331.45, "pos_apr": 0, "in_may": 360.15, "pos_may": 154.35, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 154.35, "in_aug": 0, "pos_aug": 205.8, "in_sep": 463.05, "pos_sep": 154.35, "in_oct": 0, "pos_oct": 154.35, "in_nov": 0, "pos_nov": 0}, {"code": "FRMA", "branch": "FRMA - Fall River, MA", "state": "MA", "indoor_2025": 0, "indoor_ytd": 1275.0, "pos_ytd": 0, "gap": 1275.0, "sell_through": 0.0, "indoor_months": 1, "pos_months": 0, "last_indoor_month": "Jun", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 1275.0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "MRNC", "branch": "MRNC - Morrisville, NC", "state": "NC", "indoor_2025": 0, "indoor_ytd": 1370.16, "pos_ytd": 1136.08, "gap": 234.08, "sell_through": 0.8292, "indoor_months": 4, "pos_months": 5, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 381.0, "pos_jan": 0, "in_feb": 0, "pos_feb": 381.0, "in_mar": 381.0, "pos_mar": 381.0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 444.0, "pos_jun": 144.0, "in_jul": 0, "pos_jul": 148.0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 164.16, "pos_oct": 82.08, "in_nov": 0, "pos_nov": 0}, {"code": "BTNC", "branch": "BTNC - Burlington, NC", "state": "NC", "indoor_2025": 0, "indoor_ytd": 1033.2, "pos_ytd": 1033.2, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 1033.2, "pos_mar": 1033.2, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "TTFL", "branch": "TTFL - Titusville, FL", "state": "FL", "indoor_2025": 0, "indoor_ytd": 926.1, "pos_ytd": 1045.68, "gap": -119.58, "sell_through": 1.1291, "indoor_months": 2, "pos_months": 4, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 705.6, "pos_feb": 321.18, "in_mar": 220.5, "pos_mar": 264.6, "in_apr": 0, "pos_apr": 201.6, "in_may": 0, "pos_may": 258.3, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "APCA", "branch": "APCA - Santa Paula, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 901.0, "pos_ytd": 134.72, "gap": 766.28, "sell_through": 0.1495, "indoor_months": 2, "pos_months": 4, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 135.0, "pos_jan": 4.5, "in_feb": 0, "pos_feb": 0, "in_mar": 766.0, "pos_mar": 0, "in_apr": 0, "pos_apr": 68.94, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 22.98, "in_sep": 0, "pos_sep": 38.3, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "WHMA", "branch": "WHMA - Greenfield, MA", "state": "MA", "indoor_2025": 0, "indoor_ytd": 1328.71, "pos_ytd": 1328.71, "gap": 0, "sell_through": 1.0, "indoor_months": 4, "pos_months": 4, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 526.47, "pos_mar": 526.47, "in_apr": 0, "pos_apr": 0, "in_may": 333.54, "pos_may": 333.54, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 166.77, "pos_oct": 166.77, "in_nov": 301.93, "pos_nov": 301.93}, {"code": "DBCT", "branch": "DBCT - Brookfield, CT", "state": "CT", "indoor_2025": 257.25, "indoor_ytd": 858.9, "pos_ytd": 910.35, "gap": -51.45, "sell_through": 1.0599, "indoor_months": 3, "pos_months": 4, "last_indoor_month": "Jun", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 257.25, "pos_jan": 154.35, "in_feb": 0, "pos_feb": 102.9, "in_mar": 344.4, "pos_mar": 0, "in_apr": 0, "pos_apr": 344.4, "in_may": 0, "pos_may": 0, "in_jun": 257.25, "pos_jun": 308.7, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "FTTX", "branch": "FTTX - Fort Worth, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 810.0, "pos_ytd": 315.0, "gap": 495.0, "sell_through": 0.3889, "indoor_months": 2, "pos_months": 3, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 135.0, "pos_mar": 0, "in_apr": 0, "pos_apr": 45.0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 67.5, "in_sep": 675.0, "pos_sep": 558.0, "in_oct": 0, "pos_oct": -355.5, "in_nov": 0, "pos_nov": 0}, {"code": "TYMX", "branch": "TYMX - Hermosillo, MX", "state": "MX", "indoor_2025": 492.0, "indoor_ytd": 1033.2, "pos_ytd": 1097.89, "gap": -64.69, "sell_through": 1.0626, "indoor_months": 3, "pos_months": 10, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 43.06, "in_feb": 0, "pos_feb": 107.63, "in_mar": 0, "pos_mar": 129.16, "in_apr": 516.6, "pos_apr": 107.63, "in_may": 0, "pos_may": 107.64, "in_jun": 0, "pos_jun": 86.12, "in_jul": 0, "pos_jul": 344.42, "in_aug": 258.3, "pos_aug": 64.58, "in_sep": 0, "pos_sep": 64.59, "in_oct": 0, "pos_oct": 43.06, "in_nov": 258.3, "pos_nov": 0}, {"code": "SLMD", "branch": "SLMD - Salisbury, MD", "state": "MD", "indoor_2025": 0, "indoor_ytd": 762.0, "pos_ytd": 762.0, "gap": 0, "sell_through": 1.0, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Jul", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 381.0, "pos_feb": 0, "in_mar": 0, "pos_mar": 381.0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 381.0, "pos_jul": 381.0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "LGCA", "branch": "LGCA - Carson, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 698.6, "pos_ytd": 118.06, "gap": 580.54, "sell_through": 0.169, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 698.6, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 59.03, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 59.03, "in_nov": 0, "pos_nov": 0}, {"code": "SVWI", "branch": "SVWI - Sturtevant, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 879.54, "pos_ytd": 879.54, "gap": 0, "sell_through": 1.0, "indoor_months": 4, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 451.54, "pos_may": 0, "in_jun": 107.0, "pos_jun": 558.54, "in_jul": 0, "pos_jul": 0, "in_aug": 107.0, "pos_aug": 107.0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 214.0, "pos_nov": 214.0}, {"code": "SMIL", "branch": "SMIL - Tinley Park, IL", "state": "IL", "indoor_2025": 0, "indoor_ytd": 565.0, "pos_ytd": 494.38, "gap": 70.62, "sell_through": 0.875, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 423.75, "pos_mar": 423.75, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 141.25, "pos_aug": 70.63, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SETX", "branch": "SETX - Seguin, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 395.85, "pos_ytd": 395.85, "gap": 0, "sell_through": 1.0, "indoor_months": 3, "pos_months": 4, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 91.35, "pos_feb": 0, "in_mar": 0, "pos_mar": 91.35, "in_apr": 213.15, "pos_apr": 121.8, "in_may": 0, "pos_may": 91.35, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 91.35, "pos_sep": 91.35, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "RSNY", "branch": "RSNY - Rochester, NY", "state": "NY", "indoor_2025": 0, "indoor_ytd": 371.8, "pos_ytd": 239.65, "gap": 132.15, "sell_through": 0.6446, "indoor_months": 1, "pos_months": 3, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 371.8, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 108.93, "in_jul": 0, "pos_jul": 65.36, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 65.36, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "EAFL", "branch": "EAFL - West Melbourne, FL", "state": "FL", "indoor_2025": 0, "indoor_ytd": 344.54, "pos_ytd": 344.54, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 344.54, "pos_aug": 172.27, "in_sep": 0, "pos_sep": 172.27, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "FGND", "branch": "FGND - Fargo, ND", "state": "ND", "indoor_2025": 3300.0, "indoor_ytd": 565.0, "pos_ytd": 701.76, "gap": -136.76, "sell_through": 1.2421, "indoor_months": 2, "pos_months": 5, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 226.0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 282.5, "pos_aug": 141.25, "in_sep": 0, "pos_sep": 52.0, "in_oct": 0, "pos_oct": 141.25, "in_nov": 282.5, "pos_nov": 141.26}, {"code": "CDKY", "branch": "CDKY - Corbin, KY", "state": "KY", "indoor_2025": 0, "indoor_ytd": 278.75, "pos_ytd": 294.68, "gap": -15.93, "sell_through": 1.0571, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 15.93, "in_aug": 278.75, "pos_aug": 278.75, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "DAYT", "branch": "DAYT - Dayton, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 405.0, "pos_ytd": 328.5, "gap": 76.5, "sell_through": 0.8111, "indoor_months": 3, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 135.0, "pos_may": 139.5, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 135.0, "pos_sep": 135.0, "in_oct": 0, "pos_oct": 0, "in_nov": 135.0, "pos_nov": 54.0}, {"code": "LWID", "branch": "LWID - Spokane Valley, WA", "state": "WA", "indoor_2025": 0, "indoor_ytd": 344.4, "pos_ytd": 258.3, "gap": 86.1, "sell_through": 0.75, "indoor_months": 3, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 86.1, "pos_jul": 86.1, "in_aug": 0, "pos_aug": 0, "in_sep": 172.2, "pos_sep": 86.1, "in_oct": 0, "pos_oct": 0, "in_nov": 86.1, "pos_nov": 86.1}, {"code": "BAVT", "branch": "BAVT - Berlin, VT", "state": "VT", "indoor_2025": 0, "indoor_ytd": 256.2, "pos_ytd": 388.5, "gap": -132.3, "sell_through": 1.5164, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 256.2, "pos_aug": 192.15, "in_sep": 0, "pos_sep": 196.35, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "BFME", "branch": "BFME - Biddeford, ME", "state": "ME", "indoor_2025": 0, "indoor_ytd": 569.24, "pos_ytd": 569.24, "gap": 0, "sell_through": 1.0, "indoor_months": 3, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 245.03, "pos_jan": 245.03, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 118.77, "pos_oct": 118.77, "in_nov": 205.44, "pos_nov": 205.44}, {"code": "LOMA", "branch": "LOMA - Chelmsford, MA", "state": "MA", "indoor_2025": 0, "indoor_ytd": 231.12, "pos_ytd": 231.12, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jun", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 231.12, "pos_jun": 231.12, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SBMA", "branch": "SBMA - Marlborough, MA", "state": "MA", "indoor_2025": 0, "indoor_ytd": 346.68, "pos_ytd": 231.12, "gap": 115.56, "sell_through": 0.6667, "indoor_months": 3, "pos_months": 2, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 115.56, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 115.56, "pos_aug": 173.34, "in_sep": 0, "pos_sep": 0, "in_oct": 115.56, "pos_oct": 57.78, "in_nov": 0, "pos_nov": 0}, {"code": "TSCA", "branch": "TSCA - Fremont, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 228.09, "pos_ytd": 93.09, "gap": 135.0, "sell_through": 0.4081, "indoor_months": 2, "pos_months": 1, "last_indoor_month": "Jul", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 93.09, "pos_jun": 93.09, "in_jul": 135.0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "RHNY", "branch": "RHNY - Rochester, NY", "state": "NY", "indoor_2025": 0, "indoor_ytd": 575.85, "pos_ytd": 575.85, "gap": 0, "sell_through": 1.0, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 179.85, "pos_apr": 179.85, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 396.0, "pos_oct": 396.0, "in_nov": 0, "pos_nov": 0}, {"code": "MADN", "branch": "MADN - Madison, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 344.4, "pos_ytd": 344.4, "gap": 0, "sell_through": 1.0, "indoor_months": 3, "pos_months": 3, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 86.1, "pos_may": 86.1, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 86.1, "pos_aug": 86.1, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 172.2, "pos_nov": 172.2}, {"code": "VGTX", "branch": "VGTX - Greenville, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 166.77, "pos_ytd": 166.77, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jan", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 166.77, "pos_jan": 0, "in_feb": 0, "pos_feb": 166.77, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "HROH", "branch": "HROH - Harrison, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 155.0, "pos_ytd": 185.0, "gap": -30.0, "sell_through": 1.1935, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 155.0, "pos_apr": 185.0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "WIMI", "branch": "WIMI - Wixom, MI", "state": "MI", "indoor_2025": 0, "indoor_ytd": 154.78, "pos_ytd": 154.78, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 154.78, "pos_may": 154.78, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CRTX", "branch": "CRTX - Houston, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 138.24, "pos_ytd": 138.24, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 138.24, "pos_may": 138.24, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "EAUC", "branch": "EAUC - Eau Claire, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 139.5, "gap": -4.5, "sell_through": 1.0333, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 4.5, "in_may": 135.0, "pos_may": 135.0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "TMTX", "branch": "TMTX - Temple, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 139.5, "gap": -4.5, "sell_through": 1.0333, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 135.0, "pos_sep": 139.5, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CLCO", "branch": "CLCO - Colorado Springs, CO", "state": "CO", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 135.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 135.0, "pos_may": 135.0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "DNCO", "branch": "DNCO - Denver, CO", "state": "CO", "indoor_2025": 0, "indoor_ytd": 810.0, "pos_ytd": 661.5, "gap": 148.5, "sell_through": 0.8167, "indoor_months": 2, "pos_months": 6, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 135.0, "pos_jun": 18.0, "in_jul": 0, "pos_jul": 31.5, "in_aug": 0, "pos_aug": 31.5, "in_sep": 0, "pos_sep": 54.0, "in_oct": 675.0, "pos_oct": 405.0, "in_nov": 0, "pos_nov": 121.5}, {"code": "ESCA", "branch": "ESCA - San Marcos, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 135.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jul", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 135.0, "pos_jul": 135.0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "NJES", "branch": "NJES - East Rutherford, NJ", "state": "NJ", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 135.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Feb", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 135.0, "pos_feb": 135.0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "PLMN", "branch": "PLMN - Plymouth, MN", "state": "MN", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 135.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Feb", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 135.0, "pos_feb": 135.0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "UNKS", "branch": "UNKS - Kansas City, KS", "state": "KS", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 135.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 135.0, "pos_aug": 135.0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "COWA", "branch": "COWA - Lewiston, ID", "state": "ID", "indoor_2025": 0, "indoor_ytd": 135.0, "pos_ytd": 58.5, "gap": 76.5, "sell_through": 0.4333, "indoor_months": 1, "pos_months": 5, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 135.0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 9.0, "in_jul": 0, "pos_jul": 9.0, "in_aug": 0, "pos_aug": 9.0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 22.5, "in_nov": 0, "pos_nov": 9.0}, {"code": "RLVT", "branch": "RLVT - Rutland, VT", "state": "VT", "indoor_2025": 0, "indoor_ytd": 132.3, "pos_ytd": 0, "gap": 132.3, "sell_through": 0.0, "indoor_months": 1, "pos_months": 0, "last_indoor_month": "Sep", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 132.3, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "HFMX", "branch": "HFMX - Hermosillo, MX", "state": "MX", "indoor_2025": 0, "indoor_ytd": 116.55, "pos_ytd": 267.24, "gap": -150.69, "sell_through": 2.2929, "indoor_months": 1, "pos_months": 2, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 116.55, "pos_mar": 116.55, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 150.69}, {"code": "SVMO", "branch": "SVMO - Saint Louis, MO", "state": "MO", "indoor_2025": 0, "indoor_ytd": 116.55, "pos_ytd": 116.55, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 116.55, "pos_mar": 116.55, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "LDNH", "branch": "LDNH - Londonderry, NH", "state": "NH", "indoor_2025": 0, "indoor_ytd": 108.75, "pos_ytd": 108.75, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 108.75, "pos_mar": 108.75, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "BAPR", "branch": "BAPR - Barceloneta, PR", "state": "PR", "indoor_2025": 0, "indoor_ytd": 91.35, "pos_ytd": 91.35, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 91.35, "pos_aug": 91.35, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "LAKS", "branch": "LAKS - Lenexa, KS", "state": "KS", "indoor_2025": 0, "indoor_ytd": 89.88, "pos_ytd": 89.88, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 89.88, "pos_apr": 89.88, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SITX", "branch": "SITX - San Antonio, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 88.2, "pos_ytd": 88.2, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Sep", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 88.2, "pos_sep": 88.2, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "WUWI", "branch": "WUWI - Wausau, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 86.11, "pos_ytd": 86.11, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 86.11, "pos_may": 86.11, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "FNOH", "branch": "FNOH - Findlay, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 86.1, "pos_ytd": 86.11, "gap": -0.01, "sell_through": 1.0001, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Aug", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 86.1, "pos_aug": 0, "in_sep": 0, "pos_sep": 86.11, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SEWI", "branch": "SEWI - Superior, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 80.0, "pos_ytd": 95.0, "gap": -15.0, "sell_through": 1.1875, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jul", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 80.0, "pos_jul": 95.0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SJCA", "branch": "SJCA - San Jose, CA", "state": "CA", "indoor_2025": 381.0, "indoor_ytd": 79.2, "pos_ytd": 79.2, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Feb", "flag": "Balanced", "end_customers": null, "status": "Returning", "in_jan": 0, "pos_jan": 0, "in_feb": 79.2, "pos_feb": 79.2, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CPTX", "branch": "CPTX - Grapevine, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 228.75, "pos_ytd": 240.0, "gap": -11.25, "sell_through": 1.0492, "indoor_months": 2, "pos_months": 3, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 76.25, "pos_jun": 0, "in_jul": 0, "pos_jul": 24.0, "in_aug": 0, "pos_aug": 56.0, "in_sep": 0, "pos_sep": 0, "in_oct": 152.5, "pos_oct": 0, "in_nov": 0, "pos_nov": 160.0}, {"code": "UPGA", "branch": "UPGA - Atlanta, GA", "state": "GA", "indoor_2025": 0, "indoor_ytd": 76.25, "pos_ytd": 80.0, "gap": -3.75, "sell_through": 1.0492, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jun", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 76.25, "pos_jun": 80.0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "HOIN", "branch": "HOIN - East Chicago, IN", "state": "IN", "indoor_2025": 0, "indoor_ytd": 74.9, "pos_ytd": 74.9, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 74.9, "pos_apr": 74.9, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "ALGA", "branch": "ALGA - Albany, GA", "state": "GA", "indoor_2025": 0, "indoor_ytd": 67.5, "pos_ytd": 67.5, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 67.5, "pos_may": 67.5, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "POTN", "branch": "POTN - Portland, TN", "state": "TN", "indoor_2025": 0, "indoor_ytd": 67.5, "pos_ytd": 67.5, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jul", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 67.5, "pos_jul": 67.5, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SFSD", "branch": "SFSD - Sioux Falls, SD", "state": "SD", "indoor_2025": 0, "indoor_ytd": 56.25, "pos_ytd": 18.75, "gap": 37.5, "sell_through": 0.3333, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Feb", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 56.25, "pos_feb": 56.25, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": -37.5, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "BTMO", "branch": "BTMO - St Charles, MO", "state": "MO", "indoor_2025": 0, "indoor_ytd": 470.85, "pos_ytd": 470.85, "gap": 0, "sell_through": 1.0, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 46.25, "pos_jul": 46.25, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 424.6, "pos_oct": 424.6, "in_nov": 0, "pos_nov": 0}, {"code": "FIVA", "branch": "FIVA - Suffolk, VA", "state": "VA", "indoor_2025": 0, "indoor_ytd": 38.85, "pos_ytd": 38.85, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 38.85, "pos_mar": 38.85, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "KTTX", "branch": "KTTX - Katy, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 38.85, "pos_ytd": 37.0, "gap": 1.85, "sell_through": 0.9524, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Apr", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 38.85, "pos_apr": 37.0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "EWIL", "branch": "EWIL - Evanston, IL", "state": "IL", "indoor_2025": 0, "indoor_ytd": 33.75, "pos_ytd": 33.75, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Jun", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 33.75, "pos_jun": 33.75, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "FNIN", "branch": "FNIN - Fort Wayne, IN", "state": "IN", "indoor_2025": 0, "indoor_ytd": 33.75, "pos_ytd": 33.75, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 33.75, "pos_may": 33.75, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "FRCA", "branch": "FRCA - Fresno, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 33.75, "pos_ytd": 33.75, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Mar", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 33.75, "pos_mar": 33.75, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SDOH", "branch": "SDOH - Sandusky, OH", "state": "OH", "indoor_2025": 0, "indoor_ytd": 23.75, "pos_ytd": 23.75, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "May", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 23.75, "pos_may": 23.75, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "NOMX", "branch": "NOMX - Nogales, MX", "state": "MX", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 609.0, "gap": -609.0, "sell_through": null, "indoor_months": 0, "pos_months": 1, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 609.0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "VMMX", "branch": "VMMX - Mexicali, MX", "state": "MX", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 886.33, "gap": -886.33, "sell_through": null, "indoor_months": 0, "pos_months": 5, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 189.93, "in_jul": 0, "pos_jul": 126.62, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 265.9, "in_oct": 0, "pos_oct": 75.97, "in_nov": 0, "pos_nov": 227.91}, {"code": "DJTX", "branch": "DJTX - Waco, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 344.4, "gap": -344.4, "sell_through": null, "indoor_months": 0, "pos_months": 1, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 344.4, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "PIAZ", "branch": "PIAZ - Phoenix, AZ", "state": "AZ", "indoor_2025": 0, "indoor_ytd": 301.25, "pos_ytd": 653.07, "gap": -351.82, "sell_through": 2.1679, "indoor_months": 1, "pos_months": 7, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 21.4, "in_feb": 0, "pos_feb": 110.4, "in_mar": 0, "pos_mar": 89.0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 89.0, "in_jul": 0, "pos_jul": 10.7, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 301.25, "pos_oct": 86.1, "in_nov": 0, "pos_nov": 246.47}, {"code": "LJCA", "branch": "LJCA - Long Beach, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 278.8, "gap": -278.8, "sell_through": null, "indoor_months": 0, "pos_months": 3, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 49.2, "in_apr": 0, "pos_apr": 164.0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 65.6, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "GUMX", "branch": "GUMX - Guaymas, MX", "state": "MX", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 267.0, "gap": -267.0, "sell_through": null, "indoor_months": 0, "pos_months": 2, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 178.0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 89.0}, {"code": "ETCO", "branch": "ETCO - Colorado Springs, CO", "state": "CO", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 154.73, "gap": -154.73, "sell_through": null, "indoor_months": 0, "pos_months": 5, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 25.79, "in_feb": 0, "pos_feb": 25.79, "in_mar": 0, "pos_mar": 25.79, "in_apr": 0, "pos_apr": 25.79, "in_may": 0, "pos_may": 51.57, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "LFMN", "branch": "LFMN - Little Falls, MN", "state": "MN", "indoor_2025": 926.25, "indoor_ytd": 0, "pos_ytd": 215.84, "gap": -215.84, "sell_through": null, "indoor_months": 0, "pos_months": 3, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 92.5, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 61.67, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 61.67, "in_nov": 0, "pos_nov": 0}, {"code": "ECD2", "branch": "ECD2 - Indianapolis, IN", "state": "IN", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 135.0, "gap": -135.0, "sell_through": null, "indoor_months": 0, "pos_months": 1, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 135.0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "NIIL", "branch": "NIIL - Niles, IL", "state": "IL", "indoor_2025": 0, "indoor_ytd": 86.1, "pos_ytd": 135.0, "gap": -48.9, "sell_through": 1.5679, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 135.0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 86.1, "pos_nov": 0}, {"code": "PTPA", "branch": "PTPA - Pottstown, PA", "state": "PA", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 97.5, "gap": -97.5, "sell_through": null, "indoor_months": 0, "pos_months": 2, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 48.75, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 48.75, "in_nov": 0, "pos_nov": 0}, {"code": "HIOR", "branch": "HIOR - Hillsboro, OR", "state": "OR", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 47.83, "gap": -47.83, "sell_through": null, "indoor_months": 0, "pos_months": 1, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 47.83, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "REMN", "branch": "REMN - Red Wing, MN", "state": "MN", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 9.0, "gap": -9.0, "sell_through": null, "indoor_months": 0, "pos_months": 2, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 4.5, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 4.5, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "BEWA", "branch": "BEWA - Bremerton, WA", "state": "WA", "indoor_2025": 148.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "DHNC", "branch": "DHNC - Durham, NC", "state": "NC", "indoor_2025": 567.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "GUTX", "branch": "GUTX - McGregor, TX", "state": "TX", "indoor_2025": 381.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "JEID", "branch": "JEID - Jerome, ID", "state": "ID", "indoor_2025": 381.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "MBTN", "branch": "MBTN - Murfreesboro, TN", "state": "TN", "indoor_2025": 51.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SEUT", "branch": "SEUT - Salt Lake City, UT", "state": "UT", "indoor_2025": 5311.2, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "SGMX", "branch": "SGMX - Cuernavaca, MX", "state": "MX", "indoor_2025": 22204.5, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "WSHA", "branch": "WSHA - Waukesha, WI", "state": "WI", "indoor_2025": 172.2, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "ABVA", "branch": "ABVA - Abingdon, VA", "state": "VA", "indoor_2025": 0, "indoor_ytd": 88.2, "pos_ytd": 88.2, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 88.2, "pos_oct": 88.2, "in_nov": 0, "pos_nov": 0}, {"code": "BYNY", "branch": "BYNY - Brooklyn, NY", "state": "NY", "indoor_2025": 0, "indoor_ytd": 88.2, "pos_ytd": 88.2, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 88.2, "pos_oct": 88.2, "in_nov": 0, "pos_nov": 0}, {"code": "CLSC", "branch": "CLSC - Columbia, SC", "state": "SC", "indoor_2025": 0, "indoor_ytd": 7543.4, "pos_ytd": 3627.84, "gap": 3915.56, "sell_through": 0.4809, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Nov", "flag": "Pipeline fill", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 3142.6, "pos_oct": 1438.8, "in_nov": 4400.8, "pos_nov": 2189.04}, {"code": "CN7V", "branch": "CN7V - Magna, UT", "state": "UT", "indoor_2025": 0, "indoor_ytd": 1188.0, "pos_ytd": 1188.0, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 1188.0, "pos_oct": 0, "in_nov": 0, "pos_nov": 1188.0}, {"code": "NCUT", "branch": "NCUT - Ogden, UT", "state": "UT", "indoor_2025": 0, "indoor_ytd": 267.6, "pos_ytd": 224.55, "gap": 43.05, "sell_through": 0.8391, "indoor_months": 2, "pos_months": 2, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 181.5, "pos_oct": 181.5, "in_nov": 86.1, "pos_nov": 43.05}, {"code": "RFTX", "branch": "RFTX - Corpus Christi, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 186.18, "pos_ytd": 186.18, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 186.18, "pos_oct": 0, "in_nov": 0, "pos_nov": 186.18}, {"code": "TGTX", "branch": "TGTX - Brownsville, TX", "state": "TX", "indoor_2025": 0, "indoor_ytd": 108.07, "pos_ytd": 108.07, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 108.07, "pos_oct": 108.07, "in_nov": 0, "pos_nov": 0}, {"code": "CECO", "branch": "CECO - Centennial, CO", "state": "CO", "indoor_2025": 135.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "CLAL", "branch": "CLAL - Cullman, AL", "state": "AL", "indoor_2025": 67.5, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "ABWI", "branch": "ABWI - Abbotsford, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 286.0, "pos_ytd": 9.53, "gap": 276.47, "sell_through": 0.0333, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 286.0, "pos_nov": 9.53}, {"code": "ELMD", "branch": "ELMD - Elkton, MD", "state": "MD", "indoor_2025": 0, "indoor_ytd": 67.5, "pos_ytd": 0, "gap": 67.5, "sell_through": 0.0, "indoor_months": 1, "pos_months": 0, "last_indoor_month": "Nov", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 67.5, "pos_nov": 0}, {"code": "LKMN", "branch": "LKMN - Lakeville, MN", "state": "MN", "indoor_2025": 0, "indoor_ytd": 132.3, "pos_ytd": 0, "gap": 132.3, "sell_through": 0.0, "indoor_months": 1, "pos_months": 0, "last_indoor_month": "Nov", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 132.3, "pos_nov": 0}, {"code": "MTNC", "branch": "MTNC - Morganton, NC", "state": "NC", "indoor_2025": 0, "indoor_ytd": 56.25, "pos_ytd": 63.75, "gap": -7.5, "sell_through": 1.1333, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 56.25, "pos_nov": 63.75}, {"code": "RDCA", "branch": "RDCA - Rancho Cordova, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 1237.68, "pos_ytd": 618.84, "gap": 618.84, "sell_through": 0.5, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 1237.68, "pos_nov": 618.84}, {"code": "SLWI", "branch": "SLWI - New Richmond, WI", "state": "WI", "indoor_2025": 0, "indoor_ytd": 1438.8, "pos_ytd": 0, "gap": 1438.8, "sell_through": 0.0, "indoor_months": 1, "pos_months": 0, "last_indoor_month": "Nov", "flag": "Bought, no POS", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 1438.8, "pos_nov": 0}, {"code": "SUNY", "branch": "SUNY - Sloatsburg, NY", "state": "NY", "indoor_2025": 0, "indoor_ytd": 0, "pos_ytd": 100.8, "gap": -100.8, "sell_through": null, "indoor_months": 0, "pos_months": 1, "last_indoor_month": null, "flag": "POS only (check code)", "end_customers": null, "status": "POS only", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 100.8}, {"code": "UCCA", "branch": "UCCA - Union City, CA", "state": "CA", "indoor_2025": 0, "indoor_ytd": 44.1, "pos_ytd": 44.1, "gap": 0, "sell_through": 1.0, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Nov", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 44.1, "pos_nov": 44.1}, {"code": "NOCODE-GA", "branch": "Sylvania, GA (no branch code)", "state": "GA", "indoor_2025": 363.0, "indoor_ytd": 0, "pos_ytd": 0, "gap": 0, "sell_through": null, "indoor_months": 0, "pos_months": 0, "last_indoor_month": null, "flag": "Lapsed (2025 buyer)", "end_customers": null, "status": "Lapsed", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 0, "pos_oct": 0, "in_nov": 0, "pos_nov": 0}, {"code": "TRNJ", "branch": "TRNJ - Ewing Township, NJ", "state": "NJ", "indoor_2025": 0, "indoor_ytd": 192.15, "pos_ytd": 64.05, "gap": 128.1, "sell_through": 0.3333, "indoor_months": 1, "pos_months": 1, "last_indoor_month": "Oct", "flag": "Balanced", "end_customers": null, "status": "New in 2026", "in_jan": 0, "pos_jan": 0, "in_feb": 0, "pos_feb": 0, "in_mar": 0, "pos_mar": 0, "in_apr": 0, "pos_apr": 0, "in_may": 0, "pos_may": 0, "in_jun": 0, "pos_jun": 0, "in_jul": 0, "pos_jul": 0, "in_aug": 0, "pos_aug": 0, "in_sep": 0, "pos_sep": 0, "in_oct": 192.15, "pos_oct": 64.05, "in_nov": 0, "pos_nov": 0}], "product_groups": [{"product_group": "Adhesive Mats", "indoor_2025": 60861.15, "indoor_2026": 80962.85, "pos_2026": 86798.42, "gap": -5835.57, "sell_through": 1.0721, "indoor_growth": 0.3303, "read": "POS above in-door: selling earlier stock"}, {"product_group": "Dry Wiper", "indoor_2025": 21808.7, "indoor_2026": 84427.0, "pos_2026": 76350.81, "gap": 8076.19, "sell_through": 0.9043, "indoor_growth": 2.8713, "read": "Gap is mostly Springfield and Miamisburg stocking"}, {"product_group": "Paper", "indoor_2025": 492.0, "indoor_2026": 36664.92, "pos_2026": 35271.54, "gap": 1393.38, "sell_through": 0.962, "indoor_growth": 73.5222, "read": "Ties within ~3%; mostly one customer (Duncan)"}, {"product_group": "Apparel", "indoor_2025": 14504.22, "indoor_2026": 33790.96, "pos_2026": 32320.87, "gap": 1470.09, "sell_through": 0.9565, "indoor_growth": 1.3297, "read": "Close; includes price-step SKUs to review"}, {"product_group": "Wet Wiper", "indoor_2025": 2335.44, "indoor_2026": 17121.12, "pos_2026": 12846.3, "gap": 4274.82, "sell_through": 0.7503, "indoor_growth": 6.331, "read": "Gap is Columbia buy plus Mexicali code mismatch"}, {"product_group": "Gloves", "indoor_2025": 12941.76, "indoor_2026": 20157.27, "pos_2026": 13759.56, "gap": 6397.71, "sell_through": 0.6826, "indoor_growth": 0.5575, "read": "Close"}, {"product_group": "Clean/Maint", "indoor_2025": 3198.0, "indoor_2026": 6967.0, "pos_2026": 0.0, "gap": 6967.0, "sell_through": 0.0, "indoor_growth": 1.1785, "read": "$135 starter buys; almost no POS"}, {"product_group": "Glove Liner", "indoor_2025": 464.75, "indoor_2026": 2508.75, "pos_2026": 2253.89, "gap": 254.86, "sell_through": 0.8984, "indoor_growth": 4.3981, "read": "Small"}, {"product_group": "Fingercots", "indoor_2025": 2796.58, "indoor_2026": 712.86, "pos_2026": 0.0, "gap": 712.86, "sell_through": 0.0, "indoor_growth": -0.7451, "read": "One buy; no POS"}, {"product_group": "Recycle", "indoor_2025": 148.0, "indoor_2026": 444.0, "pos_2026": 0.0, "gap": 444.0, "sell_through": 0.0, "indoor_growth": 2.0, "read": "One buy; no POS"}, {"product_group": "Unmapped", "indoor_2025": 0.0, "indoor_2026": 0.0, "pos_2026": 292.0, "gap": -292.0, "sell_through": null, "indoor_growth": null, "read": "POS SKUs with no group in Crosswalk_SKU"}], "segments": [{"segment": "Medium Mfg", "pos_ytd": 145025.17, "share": 0.558, "jan": 4970.28, "feb": 5808.82, "mar": 6775.16, "apr": 9194.99, "may": 8048.98, "jun": 10742.35, "jul": 10114.07, "aug": 11821.11, "sep": 18576.53, "oct": 27615.2, "nov": 31357.68}, {"segment": "Heavy Mfg", "pos_ytd": 67367.75, "share": 0.2592, "jan": 4071.17, "feb": 3377.66, "mar": 6475.5, "apr": 5887.24, "may": 4742.39, "jun": 6247.2, "jul": 6202.1, "aug": 8204.37, "sep": 6929.61, "oct": 7419.86, "nov": 7810.65}, {"segment": "Transportation", "pos_ytd": 36821.48, "share": 0.1417, "jan": 3771.6, "feb": 3070.08, "mar": 3704.4, "apr": 4691.4, "may": 1266.3, "jun": 3104.0, "jul": 4315.5, "aug": 2446.5, "sep": 2446.5, "oct": 3542.7, "nov": 4462.5}, {"segment": "Light Mfg", "pos_ytd": 2138.53, "share": 0.0082, "jan": 51.45, "feb": 0, "mar": 540.3, "apr": 4.5, "may": 125.0, "jun": 4.5, "jul": 67.5, "aug": 59.03, "sep": 1286.25, "oct": 0, "nov": 0}, {"segment": "Auto and Industrial Equipment Dealers, Repair and Rental", "pos_ytd": 3627.84, "share": 0.014, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 1438.8, "nov": 2189.04}, {"segment": "Wholesale Trade - Durable Goods", "pos_ytd": 1218.2, "share": 0.0047, "jan": 0, "feb": 0, "mar": 1033.2, "apr": 185.0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"segment": "Commercial Businesses", "pos_ytd": 701.76, "share": 0.0027, "jan": 0, "feb": 0, "mar": 226.0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 141.25, "sep": 52.0, "oct": 141.25, "nov": 141.26}, {"segment": "Mining", "pos_ytd": 315.0, "share": 0.0012, "jan": 0, "feb": 0, "mar": 0, "apr": 45.0, "may": 0, "jun": 0, "jul": 0, "aug": 67.5, "sep": 558.0, "oct": -355.5, "nov": 0}, {"segment": "Service Businesses", "pos_ytd": 476.2, "share": 0.0018, "jan": 21.4, "feb": 110.4, "mar": 0, "apr": 0, "may": 86.1, "jun": 0, "jul": 0, "aug": 86.1, "sep": 0, "oct": 0, "nov": 172.2}, {"segment": "Education", "pos_ytd": 168.75, "share": 0.0006, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 33.75, "jul": 0, "aug": 135.0, "sep": 0, "oct": 0, "nov": 0}, {"segment": "Retail, Restaurants, & Lodging", "pos_ytd": 146.13, "share": 0.0006, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 146.13, "nov": 0}, {"segment": "Wholesale Trade - Nondurable Goods", "pos_ytd": 139.5, "share": 0.0005, "jan": 0, "feb": 0, "mar": 0, "apr": 4.5, "may": 135.0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"segment": "Cash Accounts", "pos_ytd": 135.0, "share": 0.0005, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 135.0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"segment": "Agriculture", "pos_ytd": 134.72, "share": 0.0005, "jan": 4.5, "feb": 0, "mar": 0, "apr": 68.94, "may": 0, "jun": 0, "jul": 0, "aug": 22.98, "sep": 38.3, "oct": 0, "nov": 0}, {"segment": "Communications", "pos_ytd": 121.95, "share": 0.0005, "jan": 0, "feb": 0, "mar": 33.75, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 88.2, "oct": 0, "nov": 0}, {"segment": "Government", "pos_ytd": 1262.9, "share": 0.0049, "jan": 0, "feb": 0, "mar": 0, "apr": 74.9, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 1188.0}, {"segment": "Healthcare", "pos_ytd": 37.0, "share": 0.0001, "jan": 0, "feb": 0, "mar": 0, "apr": 37.0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"segment": "Services", "pos_ytd": 44.1, "share": 0.0002, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 44.1}, {"segment": "Employee Purchases", "pos_ytd": 11.41, "share": 0.0, "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 11.41, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}], "customers": [{"rank": 1, "customer_key": "26442", "ship_to": "Mountain Home, AR", "segment": "Medium Mfg", "tier": "1 Anchor", "pos_ytd": 40691.58, "share": 0.1566, "months_active": 11, "stores": 1, "first_month": "Jan", "jan": 2680.6, "feb": 2680.6, "mar": 2052.9, "apr": 4472.53, "may": 3946.3, "jun": 3632.45, "jul": 4664.05, "aug": 4435.1, "sep": 4594.6, "oct": 3797.1, "nov": 3735.35}, {"rank": 2, "customer_key": "2486", "ship_to": "Redmond, WA", "segment": "Transportation", "tier": "1 Anchor", "pos_ytd": 36653.28, "share": 0.141, "months_active": 11, "stores": 2, "first_month": "Jan", "jan": 3771.6, "feb": 3070.08, "mar": 3704.4, "apr": 4691.4, "may": 1266.3, "jun": 3024.0, "jul": 4315.5, "aug": 2446.5, "sep": 2446.5, "oct": 3454.5, "nov": 4462.5}, {"rank": 3, "customer_key": "622", "ship_to": "Duncan, SC", "segment": "Heavy Mfg", "tier": "1 Anchor", "pos_ytd": 35372.24, "share": 0.1361, "months_active": 11, "stores": 3, "first_month": "Jan", "jan": 2080.08, "feb": 829.44, "mar": 3309.72, "apr": 4432.32, "may": 1663.2, "jun": 2769.12, "jul": 1521.72, "aug": 5688.13, "sep": 3931.36, "oct": 4573.57, "nov": 4573.58}, {"rank": 4, "customer_key": "2866", "ship_to": "Eaton, OH", "segment": "Medium Mfg", "tier": "1 Anchor", "pos_ytd": 33251.93, "share": 0.1279, "months_active": 3, "stores": 2, "first_month": "Sep", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 3586.0, "oct": 14343.97, "nov": 15321.96}, {"rank": 6, "customer_key": "24282", "ship_to": "Decatur, AL", "segment": "Heavy Mfg", "tier": "2 Core", "pos_ytd": 10514.94, "share": 0.0405, "months_active": 10, "stores": 1, "first_month": "Jan", "jan": 478.8, "feb": 1234.86, "mar": 1375.5, "apr": 0, "may": 1687.0, "jun": 1234.86, "jul": 1413.42, "aug": 478.8, "sep": 970.2, "oct": 1162.7, "nov": 478.8}, {"rank": 8, "customer_key": "2041", "ship_to": "Indianapolis, IN", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 7319.7, "share": 0.0282, "months_active": 5, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 1151.7, "apr": 1731.9, "may": 0, "jun": 1160.0, "jul": 0, "aug": 290.0, "sep": 2986.1, "oct": 0, "nov": 0}, {"rank": 7, "customer_key": "25785", "ship_to": "Columbia, MO", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 7635.57, "share": 0.0294, "months_active": 5, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 2040.0, "aug": 1080.0, "sep": 1360.0, "oct": 2286.08, "nov": 869.49}, {"rank": 5, "customer_key": "23308", "ship_to": "Fridley, MN", "segment": "Medium Mfg", "tier": "1 Anchor", "pos_ytd": 11145.71, "share": 0.0429, "months_active": 8, "stores": 4, "first_month": "Jan", "jan": 154.35, "feb": 102.9, "mar": 0, "apr": 0, "may": 139.5, "jun": 308.7, "jul": 0, "aug": 1056.74, "sep": 2437.55, "oct": 2171.08, "nov": 4774.89}, {"rank": 9, "customer_key": "4335", "ship_to": "Palm Bay, FL", "segment": "Heavy Mfg", "tier": "2 Core", "pos_ytd": 7016.37, "share": 0.027, "months_active": 11, "stores": 8, "first_month": "Jan", "jan": 565.91, "feb": 843.24, "mar": 1208.61, "apr": 453.93, "may": 673.86, "jun": 815.01, "jul": 282.95, "aug": 431.08, "sep": 113.44, "oct": 943.81, "nov": 684.53}, {"rank": 10, "customer_key": "1649", "ship_to": "Ciudad Juarez, CHIH", "segment": "Heavy Mfg", "tier": "2 Core", "pos_ytd": 6842.85, "share": 0.0263, "months_active": 11, "stores": 1, "first_month": "Jan", "jan": 514.5, "feb": 514.5, "mar": 874.65, "apr": 668.85, "may": 257.25, "jun": 720.3, "jul": 720.3, "aug": 771.75, "sep": 823.2, "oct": 308.7, "nov": 668.85}, {"rank": 12, "customer_key": "27042", "ship_to": "Chandler, AZ", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 4429.02, "share": 0.017, "months_active": 7, "stores": 2, "first_month": "Jan", "jan": 340.63, "feb": 701.22, "mar": 416.93, "apr": 714.41, "may": 575.15, "jun": 737.92, "jul": 942.76, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 11, "customer_key": "5230", "ship_to": "Mt Pleasant, PA", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 4938.51, "share": 0.019, "months_active": 6, "stores": 2, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 403.2, "apr": 0, "may": 907.2, "jun": 2054.8, "jul": 0, "aug": 580.0, "sep": 86.11, "oct": 0, "nov": 907.2}, {"rank": 13, "customer_key": "1008", "ship_to": "Rochester, MN", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 4368.49, "share": 0.0168, "months_active": 11, "stores": 1, "first_month": "Jan", "jan": 320.84, "feb": 377.65, "mar": 430.26, "apr": 299.04, "may": 359.14, "jun": 377.65, "jul": 408.49, "aug": 455.16, "sep": 448.65, "oct": 458.53, "nov": 433.08}, {"rank": 14, "customer_key": "1577", "ship_to": "Mountain Home, AR", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 4074.9, "share": 0.0157, "months_active": 10, "stores": 1, "first_month": "Jan", "jan": 478.5, "feb": 308.7, "mar": 0, "apr": 468.2, "may": 468.2, "jun": 319.0, "jul": 308.7, "aug": 787.2, "sep": 159.5, "oct": 308.7, "nov": 468.2}, {"rank": 16, "customer_key": "6293", "ship_to": "Bethlehem, PA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 3741.5, "share": 0.0144, "months_active": 10, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 473.75, "mar": 336.25, "apr": 323.25, "may": 447.75, "jun": 345.5, "jul": 431.0, "aug": 202.5, "sep": 319.5, "oct": 529.5, "nov": 332.5}, {"rank": 18, "customer_key": "24069", "ship_to": "East Wilton, ME", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 3169.17, "share": 0.0122, "months_active": 11, "stores": 1, "first_month": "Jan", "jan": 247.01, "feb": 211.42, "mar": 253.41, "apr": 273.95, "may": 286.91, "jun": 327.72, "jul": 304.78, "aug": 326.14, "sep": 388.65, "oct": 298.39, "nov": 250.79}, {"rank": 15, "customer_key": "27807", "ship_to": "Chandler, AZ", "segment": "Medium Mfg", "tier": "2 Core", "pos_ytd": 3811.67, "share": 0.0147, "months_active": 4, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 859.78, "sep": 689.27, "oct": 1078.45, "nov": 1184.17}, {"rank": 20, "customer_key": "NOID-80501-LONGMONT", "ship_to": "Longmont, CO", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 2800.05, "share": 0.0108, "months_active": 4, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 924.0, "sep": 658.75, "oct": 829.8, "nov": 387.5}, {"rank": 19, "customer_key": "1266", "ship_to": "Cape Canaveral, FL", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 2911.57, "share": 0.0112, "months_active": 5, "stores": 2, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 1159.2, "aug": 441.0, "sep": 44.1, "oct": 108.07, "nov": 1159.2}, {"rank": 21, "customer_key": "926", "ship_to": "Lincoln, NH", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 1959.21, "share": 0.0075, "months_active": 8, "stores": 1, "first_month": "Jan", "jan": 278.75, "feb": 0, "mar": 278.75, "apr": 0, "may": 0, "jun": 278.75, "jul": 238.93, "aug": 39.82, "sep": 326.54, "oct": 230.96, "nov": 286.71}, {"rank": 17, "customer_key": "NOID-29016-BLYTHEWOOD", "ship_to": "Blythewood, SC", "segment": "Auto and Industrial Equipment Dealers, Repair and Rental", "tier": "3 Tail", "pos_ytd": 3627.84, "share": 0.014, "months_active": 2, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 1438.8, "nov": 2189.04}, {"rank": 22, "customer_key": "2288", "ship_to": "Hermosillo, SON", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 1632.13, "share": 0.0063, "months_active": 11, "stores": 3, "first_month": "Jan", "jan": 43.06, "feb": 107.63, "mar": 245.71, "apr": 107.63, "may": 107.64, "jun": 86.12, "jul": 344.42, "aug": 64.58, "sep": 242.59, "oct": 43.06, "nov": 239.69}, {"rank": 23, "customer_key": "840", "ship_to": "Kent, OH", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 1337.7, "share": 0.0051, "months_active": 2, "stores": 1, "first_month": "Jan", "jan": 51.45, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 1286.25, "oct": 0, "nov": 0}, {"rank": 25, "customer_key": "2885", "ship_to": "London, KY", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 1050.05, "share": 0.004, "months_active": 4, "stores": 4, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 179.85, "may": 0, "jun": 231.12, "jul": 360.33, "aug": 278.75, "sep": 0, "oct": 0, "nov": 0}, {"rank": 26, "customer_key": "25840", "ship_to": "Long Beach, CA", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 1040.8, "share": 0.004, "months_active": 4, "stores": 2, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 430.2, "apr": 164.0, "may": 0, "jun": 65.6, "jul": 381.0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 27, "customer_key": "NOID-27377-9215-WHITSETT", "ship_to": "Whitsett, NC", "segment": "Wholesale Trade - Durable Goods", "tier": "3 Tail", "pos_ytd": 1033.2, "share": 0.004, "months_active": 1, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 1033.2, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 28, "customer_key": "7594", "ship_to": "Columbia, MO", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 977.55, "share": 0.0038, "months_active": 6, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 154.35, "mar": 0, "apr": 0, "may": 154.35, "jun": 0, "jul": 154.35, "aug": 205.8, "sep": 154.35, "oct": 154.35, "nov": 0}, {"rank": 32, "customer_key": "901", "ship_to": "Holly Springs, NC", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 762.0, "share": 0.0029, "months_active": 2, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 381.0, "mar": 381.0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 29, "customer_key": "2583", "ship_to": "Sturtevant, WI", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 898.29, "share": 0.0035, "months_active": 4, "stores": 2, "first_month": "Feb", "jan": 0, "feb": 56.25, "mar": 0, "apr": -37.5, "may": 0, "jun": 558.54, "jul": 0, "aug": 107.0, "sep": 0, "oct": 0, "nov": 214.0}, {"rank": 30, "customer_key": "25814", "ship_to": "Mexicali, BCN", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 886.33, "share": 0.0034, "months_active": 5, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 189.93, "jul": 126.62, "aug": 0, "sep": 265.9, "oct": 75.97, "nov": 227.91}, {"rank": 33, "customer_key": "4631", "ship_to": "Nogales, SON", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 672.75, "share": 0.0026, "months_active": 2, "stores": 2, "first_month": "Jan", "jan": 609.0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 63.75}, {"rank": 34, "customer_key": "NOID-80127-LITTLETON", "ship_to": "Littleton, CO", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 657.0, "share": 0.0025, "months_active": 6, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 18.0, "jul": 27.0, "aug": 31.5, "sep": 54.0, "oct": 405.0, "nov": 121.5}, {"rank": 31, "customer_key": "NOID-45505-4472-SPRINGFIELD", "ship_to": "Springfield, OH", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 857.3, "share": 0.0033, "months_active": 3, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 354.2, "jun": 0, "jul": 0, "aug": 0, "sep": 177.1, "oct": 0, "nov": 326.0}, {"rank": 37, "customer_key": "27667", "ship_to": "Maryland Heights, MO", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 470.85, "share": 0.0018, "months_active": 2, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 46.25, "aug": 0, "sep": 0, "oct": 424.6, "nov": 0}, {"rank": 38, "customer_key": "4236", "ship_to": "Bedford Park, IL", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 423.75, "share": 0.0016, "months_active": 1, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 423.75, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 39, "customer_key": "NOID-78155-SEGUIN", "ship_to": "Seguin, TX", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 395.85, "share": 0.0015, "months_active": 4, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 91.35, "apr": 121.8, "may": 91.35, "jun": 0, "jul": 0, "aug": 0, "sep": 91.35, "oct": 0, "nov": 0}, {"rank": 40, "customer_key": "2", "ship_to": "Kansas City, KS", "segment": "Education", "tier": "3 Tail", "pos_ytd": 368.85, "share": 0.0014, "months_active": 4, "stores": 5, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 111.9, "may": 0, "jun": 33.75, "jul": 0, "aug": 135.0, "sep": 0, "oct": 88.2, "nov": 0}, {"rank": 36, "customer_key": "1265", "ship_to": "Biddeford, ME", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 569.24, "share": 0.0022, "months_active": 3, "stores": 1, "first_month": "Jan", "jan": 245.03, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 118.77, "nov": 205.44}, {"rank": 42, "customer_key": "11959", "ship_to": "Melbourne, FL", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 344.54, "share": 0.0013, "months_active": 2, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 172.27, "sep": 172.27, "oct": 0, "nov": 0}, {"rank": 43, "customer_key": "15054", "ship_to": "Brookfield, CT", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 344.4, "share": 0.0013, "months_active": 1, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 344.4, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 46, "customer_key": "26919", "ship_to": "Bethel, VT", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 324.45, "share": 0.0012, "months_active": 2, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 128.1, "sep": 196.35, "oct": 0, "nov": 0}, {"rank": 47, "customer_key": "21563", "ship_to": "Fort Worth, TX", "segment": "Mining", "tier": "3 Tail", "pos_ytd": 315.0, "share": 0.0012, "months_active": 3, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 45.0, "may": 0, "jun": 0, "jul": 0, "aug": 67.5, "sep": 558.0, "oct": -355.5, "nov": 0}, {"rank": 48, "customer_key": "1188", "ship_to": "Apex, NC", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 292.0, "share": 0.0011, "months_active": 2, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 144.0, "jul": 148.0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 49, "customer_key": "25210", "ship_to": "Bellevue, WA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 288.0, "share": 0.0011, "months_active": 3, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 130.5, "may": 45.0, "jun": 315.0, "jul": 0, "aug": -94.5, "sep": -108.0, "oct": 0, "nov": 0}, {"rank": 45, "customer_key": "9213", "ship_to": "Chandler, AZ", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 325.45, "share": 0.0013, "months_active": 5, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 79.38, "mar": 79.38, "apr": 0, "may": 0, "jun": 39.69, "jul": 0, "aug": 0, "sep": 0, "oct": 63.5, "nov": 63.5}, {"rank": 52, "customer_key": "NOID-14621-ROCHESTER", "ship_to": "Rochester, NY", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 239.65, "share": 0.0009, "months_active": 3, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 108.93, "jul": 65.36, "aug": 0, "sep": 65.36, "oct": 0, "nov": 0}, {"rank": 55, "customer_key": "938", "ship_to": "Little Falls, MN", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 215.84, "share": 0.0008, "months_active": 3, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 92.5, "apr": 0, "may": 61.67, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 61.67, "nov": 0}, {"rank": 56, "customer_key": "829", "ship_to": "Oxford, OH", "segment": "Wholesale Trade - Durable Goods", "tier": "3 Tail", "pos_ytd": 185.0, "share": 0.0007, "months_active": 1, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 185.0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 54, "customer_key": "14638", "ship_to": "Ogden, UT", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 224.55, "share": 0.0009, "months_active": 2, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 181.5, "nov": 43.05}, {"rank": 41, "customer_key": "4315", "ship_to": "Fremont, CA", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 358.47, "share": 0.0014, "months_active": 3, "stores": 3, "first_month": "Feb", "jan": 0, "feb": 79.2, "mar": 0, "apr": 0, "may": 0, "jun": 93.09, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 186.18}, {"rank": 50, "customer_key": "NOID-99019-9514-LIBERTY LAKE", "ship_to": "Liberty Lake, WA", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 258.3, "share": 0.001, "months_active": 3, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 86.1, "aug": 0, "sep": 86.1, "oct": 0, "nov": 86.1}, {"rank": 43, "customer_key": "NOID-53711-FITCHBURG", "ship_to": "Fitchburg, WI", "segment": "Service Businesses", "tier": "3 Tail", "pos_ytd": 344.4, "share": 0.0013, "months_active": 3, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 86.1, "jun": 0, "jul": 0, "aug": 86.1, "sep": 0, "oct": 0, "nov": 172.2}, {"rank": 57, "customer_key": "6168", "ship_to": "Howell, MI", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 154.78, "share": 0.0006, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 154.78, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 58, "customer_key": "2274", "ship_to": "Colorado Springs, CO", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 154.73, "share": 0.0006, "months_active": 5, "stores": 1, "first_month": "Jan", "jan": 25.79, "feb": 25.79, "mar": 25.79, "apr": 25.79, "may": 51.57, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 59, "customer_key": "1016", "ship_to": "Indianapolis, IN", "segment": "Cash Accounts", "tier": "3 Tail", "pos_ytd": 146.41, "share": 0.0006, "months_active": 2, "stores": 2, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 11.41, "jun": 0, "jul": 135.0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 60, "customer_key": "NOID-54729-4500-CHIPPEWA FALLS", "ship_to": "Chippewa Falls, WI", "segment": "Wholesale Trade - Nondurable Goods", "tier": "3 Tail", "pos_ytd": 139.5, "share": 0.0005, "months_active": 2, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 4.5, "may": 135.0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 60, "customer_key": "NOID-76513-BELTON", "ship_to": "Belton, TX", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 139.5, "share": 0.0005, "months_active": 1, "stores": 1, "first_month": "Sep", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 139.5, "oct": 0, "nov": 0}, {"rank": 62, "customer_key": "24254", "ship_to": "Houston, TX", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 138.24, "share": 0.0005, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 138.24, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 63, "customer_key": "742", "ship_to": "Camilla, GA", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 135.0, "share": 0.0005, "months_active": 2, "stores": 2, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 67.5, "jun": 0, "jul": 67.5, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 63, "customer_key": "2570", "ship_to": "Niles, IL", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 135.0, "share": 0.0005, "months_active": 1, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 135.0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 63, "customer_key": "19440", "ship_to": "Colorado Springs, CO", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 135.0, "share": 0.0005, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 135.0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 63, "customer_key": "1340", "ship_to": "Plymouth, MN", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 135.0, "share": 0.0005, "months_active": 1, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 135.0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 67, "customer_key": "15851", "ship_to": "Santa Paula, CA", "segment": "Agriculture", "tier": "3 Tail", "pos_ytd": 134.72, "share": 0.0005, "months_active": 4, "stores": 1, "first_month": "Jan", "jan": 4.5, "feb": 0, "mar": 0, "apr": 68.94, "may": 0, "jun": 0, "jul": 0, "aug": 22.98, "sep": 38.3, "oct": 0, "nov": 0}, {"rank": 53, "customer_key": "25986", "ship_to": "Rumford, ME", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 235.0, "share": 0.0009, "months_active": 2, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 117.5, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 117.5}, {"rank": 68, "customer_key": "4272", "ship_to": "St. Louis, MO", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 116.55, "share": 0.0004, "months_active": 1, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 116.55, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 70, "customer_key": "1827", "ship_to": "Phoenixville, PA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 97.5, "share": 0.0004, "months_active": 2, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 48.75, "jul": 0, "aug": 0, "sep": 0, "oct": 48.75, "nov": 0}, {"rank": 71, "customer_key": "21622", "ship_to": "Superior, WI", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 95.0, "share": 0.0004, "months_active": 1, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 95.0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 72, "customer_key": "9180", "ship_to": "Barceloneta, PR", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 91.35, "share": 0.0004, "months_active": 1, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 91.35, "sep": 0, "oct": 0, "nov": 0}, {"rank": 73, "customer_key": "11629", "ship_to": "De Soto, KS", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 89.88, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 89.88, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 74, "customer_key": "27686", "ship_to": "San Antonio, TX", "segment": "Communications", "tier": "3 Tail", "pos_ytd": 88.2, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Sep", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 88.2, "oct": 0, "nov": 0}, {"rank": 74, "customer_key": "27627", "ship_to": "Abingdon, VA", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 88.2, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 88.2, "nov": 0}, {"rank": 76, "customer_key": "4766", "ship_to": "Wausau, WI", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 86.11, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 86.11, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 77, "customer_key": "1035", "ship_to": "Morrisville, NC", "segment": "Retail, Restaurants, & Lodging", "tier": "3 Tail", "pos_ytd": 82.08, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 82.08, "nov": 0}, {"rank": 78, "customer_key": "883", "ship_to": "Daytona Beach, FL", "segment": "Transportation", "tier": "3 Tail", "pos_ytd": 80.0, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 80.0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 51, "customer_key": "859", "ship_to": "Grapevine, TX", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 240.0, "share": 0.0009, "months_active": 3, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 24.0, "aug": 56.0, "sep": 0, "oct": 0, "nov": 160.0}, {"rank": 79, "customer_key": "NOID-04210-AUBURN", "ship_to": "Auburn, ME", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 71.45, "share": 0.0003, "months_active": 2, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 7.94, "aug": 0, "sep": 63.51, "oct": 0, "nov": 0}, {"rank": 80, "customer_key": "2685", "ship_to": "University Park, IL", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 70.63, "share": 0.0003, "months_active": 1, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 70.63, "sep": 0, "oct": 0, "nov": 0}, {"rank": 81, "customer_key": "NOID-05068-SOUTH ROYALTON", "ship_to": "South Royalton, VT", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 64.05, "share": 0.0002, "months_active": 1, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 64.05, "sep": 0, "oct": 0, "nov": 0}, {"rank": 81, "customer_key": "NOID-08638-EWING", "ship_to": "Ewing, NJ", "segment": "Retail, Restaurants, & Lodging", "tier": "3 Tail", "pos_ytd": 64.05, "share": 0.0002, "months_active": 1, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 64.05, "nov": 0}, {"rank": 83, "customer_key": "NOID-90501-TORRANCE", "ship_to": "Torrance, CA", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 59.03, "share": 0.0002, "months_active": 1, "stores": 1, "first_month": "Aug", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 59.03, "sep": 0, "oct": 0, "nov": 0}, {"rank": 83, "customer_key": "NOID-90502-TORRANCE", "ship_to": "Torrance, CA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 59.03, "share": 0.0002, "months_active": 1, "stores": 1, "first_month": "Oct", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 59.03, "nov": 0}, {"rank": 85, "customer_key": "NOID-83544-ORO FINO", "ship_to": "Oro Fino, ID", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 58.5, "share": 0.0002, "months_active": 5, "stores": 1, "first_month": "Jun", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 9.0, "jul": 9.0, "aug": 9.0, "sep": 0, "oct": 22.5, "nov": 9.0}, {"rank": 87, "customer_key": "25758", "ship_to": "Dendron, VA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 38.85, "share": 0.0001, "months_active": 1, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 38.85, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 88, "customer_key": "698", "ship_to": "Gilbert, AZ", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 34.24, "share": 0.0001, "months_active": 1, "stores": 1, "first_month": "Sep", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 34.24, "oct": 0, "nov": 0}, {"rank": 89, "customer_key": "NOID-93722-FRESNO", "ship_to": "Fresno, CA", "segment": "Communications", "tier": "3 Tail", "pos_ytd": 33.75, "share": 0.0001, "months_active": 1, "stores": 1, "first_month": "Mar", "jan": 0, "feb": 0, "mar": 33.75, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 89, "customer_key": "25868", "ship_to": "Fort Wayne, IN", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 33.75, "share": 0.0001, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 33.75, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 91, "customer_key": "12597", "ship_to": "Norwalk, OH", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 23.75, "share": 0.0001, "months_active": 1, "stores": 1, "first_month": "May", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 23.75, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 93, "customer_key": "15252", "ship_to": "Red Wing, MN", "segment": "Light Mfg", "tier": "3 Tail", "pos_ytd": 9.0, "share": 0.0, "months_active": 2, "stores": 1, "first_month": "Apr", "jan": 0, "feb": 0, "mar": 0, "apr": 4.5, "may": 0, "jun": 4.5, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 94, "customer_key": "26516", "ship_to": "Greenwood Village, CO", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 4.5, "share": 0.0, "months_active": 1, "stores": 1, "first_month": "Jul", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 4.5, "aug": 0, "sep": 0, "oct": 0, "nov": 0}, {"rank": 24, "customer_key": "NOID-J3Y 8Y9-SAINT-HUBERT", "ship_to": "Saint-Hubert, QC", "segment": "Government", "tier": "3 Tail", "pos_ytd": 1188.0, "share": 0.0046, "months_active": 1, "stores": 1, "first_month": "Nov", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 1188.0}, {"rank": 35, "customer_key": "4598", "ship_to": "Rancho Cordova, CA", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 618.84, "share": 0.0024, "months_active": 1, "stores": 1, "first_month": "Nov", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 618.84}, {"rank": 69, "customer_key": "22112", "ship_to": "Mahwah, NJ", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 100.8, "share": 0.0004, "months_active": 1, "stores": 1, "first_month": "Nov", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 100.8}, {"rank": 86, "customer_key": "25519", "ship_to": "Newark, CA", "segment": "Services", "tier": "3 Tail", "pos_ytd": 44.1, "share": 0.0002, "months_active": 1, "stores": 1, "first_month": "Nov", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 44.1}, {"rank": 92, "customer_key": "NOID-54421-0466-COLBY", "ship_to": "Colby, WI", "segment": "Heavy Mfg", "tier": "3 Tail", "pos_ytd": 9.53, "share": 0.0, "months_active": 1, "stores": 1, "first_month": "Nov", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 9.53}, {"rank": 95, "customer_key": "1948", "ship_to": "Ayala, MOR", "segment": "Medium Mfg", "tier": "3 Tail", "pos_ytd": 0.0, "share": 0.0, "months_active": 0, "stores": 1, "first_month": "Feb", "jan": 0, "feb": 0, "mar": 0, "apr": 0, "may": 0, "jun": 0, "jul": 0, "aug": 0, "sep": 0, "oct": 0, "nov": 0}], "watchlist": [{"code": "SPRI", "branch": "SPRI - Springfield, OH", "indoor_2025": 0.0, "indoor_2026": 24981.3, "pos_2026": 12919.27, "gap": 12062.03, "flag": "Balanced", "why": "Biggest stocking buy, little sold yet; Ohio proof point", "next_move": "Site walk, end-user calls, weekly POS check"}, {"code": "SPOH", "branch": "SPOH - Miamisburg, OH", "indoor_2025": 0.0, "indoor_2026": 18419.0, "pos_2026": 21189.96, "gap": -2770.96, "flag": "Drawing down", "why": "Stock selling through to one Eaton customer", "next_move": "Replicate; ask about sister sites"}, {"code": "COMO", "branch": "COMO - Columbia, MO", "indoor_2025": 0.0, "indoor_2026": 10082.66, "pos_2026": 7635.57, "gap": 2447.09, "flag": "Balanced", "why": "Wet wiper reorder after a full sell-through", "next_move": "Confirm the reorder rhythm"}, {"code": "FRMA", "branch": "FRMA - Fall River, MA", "indoor_2025": 0.0, "indoor_2026": 1275.0, "pos_2026": 0.0, "gap": 1275.0, "flag": "Bought, no POS", "why": "Apparel buy with no POS since", "next_move": "Two-touch outreach; check other codes"}, {"code": "RMWA", "branch": "RMWA - Redmond, WA", "indoor_2025": 26946.0, "indoor_2026": 36808.24, "pos_2026": 36538.96, "gap": 269.28, "flag": "Balanced", "why": "#2 branch on one anchor; reorder due", "next_move": "Offer a standing order or Fast Bin"}, {"code": "HRAR", "branch": "HRAR - Harrison, AR", "indoor_2025": 32321.88, "indoor_2026": 42408.86, "pos_2026": 44766.48, "gap": -2357.62, "flag": "Balanced", "why": "#1 branch; one customer is ~91% of sales", "next_move": "Anchor protection; ask about other sites"}, {"code": "DNSC", "branch": "DNSC - Duncan, SC", "indoor_2025": 0.0, "indoor_2026": 34547.04, "pos_2026": 34535.48, "gap": 11.56, "flag": "Balanced", "why": "Paper anchor also buys in Fargo and Vista", "next_move": "Request sister-site intros"}, {"code": "RVOH", "branch": "RVOH - Akron, OH", "indoor_2025": 0.0, "indoor_2026": 1337.7, "pos_2026": 1337.7, "gap": 0.0, "flag": "Balanced", "why": "Clean buy-to-order pass-through", "next_move": "Model for a healthy new branch"}, {"code": "SGMX", "branch": "SGMX - Cuernavaca, MX", "indoor_2025": 22204.5, "indoor_2026": 0.0, "pos_2026": 0.0, "gap": 0.0, "flag": "Lapsed (2025 buyer)", "why": "$20.6K buyer last year; Feb return", "next_move": "Diagnose; build a win-back plan"}, {"code": "SEUT", "branch": "SEUT - Salt Lake City, UT", "indoor_2025": 5311.2, "indoor_2026": 0.0, "pos_2026": 0.0, "gap": 0.0, "flag": "Lapsed (2025 buyer)", "why": "$5.3K buyer last year; nothing this year", "next_move": "Same win-back as SGMX"}, {"code": "MCMX", "branch": "MCMX - Mexicali, MX", "indoor_2025": 0.0, "indoor_2026": 2127.16, "pos_2026": 0.0, "gap": 2127.16, "flag": "Bought, no POS", "why": "In-door with no POS under this code", "next_move": "Confirm the VMMX crosswalk"}, {"code": "VMMX", "branch": "VMMX - Mexicali, MX", "indoor_2025": 0.0, "indoor_2026": 0.0, "pos_2026": 886.33, "gap": -886.33, "flag": "POS only (check code)", "why": "POS with no in-door record", "next_move": "Confirm the crosswalk with MCMX"}], "scorecard": [{"measure": "POS net sales, Jan to Nov 2026", "value": 259893.39, "note": "What end customers bought (Valutek price)"}, {"measure": "In-the-door sales, Jan to Nov 2026", "value": 283756.73, "note": "What Fastenal bought from Valutek"}, {"measure": "Cumulative sell-through", "value": 0.9159, "note": "Share of in-door dollars sold out"}, {"measure": "Gap (in the door minus POS)", "value": 23863.34, "note": "Net inventory build at Fastenal"}, {"measure": "Sell-through excl. pipeline-fill branches", "value": 0.9473, "note": "Stocking buys removed"}, {"measure": "POS growth, Q3 vs Q2", "value": 0.3481, "note": "Latest full quarter"}, {"measure": "In-door growth, Q3 vs Q2", "value": 0.6043, "note": "Lumpy: follows stocking buys"}, {"measure": "End customers served (11 months)", "value": 95.0, "note": "Global ID, or ship-to if blank"}, {"measure": "Active end customers in November", "value": 39.0, "note": "vs 18 in Jan"}, {"measure": "Anchor customers share of POS (top 5)", "value": 0.6045, "note": "Proof point and concentration risk"}, {"measure": "Customers buying 3+ months", "value": 43.0, "note": null}, {"measure": "Share of POS from customers buying 3+ months", "value": 0.9424, "note": "Dollars sit with repeat buyers"}, {"measure": "Customers who bought in only 1 month", "value": 35.0, "note": null}, {"measure": "Customers buying through 2+ stores (sister-site signal)", "value": 17.0, "note": "Sister-site expansion path"}, {"measure": "Branches that bought in 2026", "value": 103.0, "note": null}, {"measure": "Share of target-rich branches", "value": 0.1383, "note": "Assumes all are in the 745"}, {"measure": "Branches buying 3+ months", "value": 32.0, "note": null}, {"measure": "Second-order rate", "value": 0.4466, "note": "Came back at least once"}, {"measure": "Average new branches per month", "value": 9.3636, "note": null}, {"measure": "New branches in the latest month", "value": 8.0, "note": "Watch for slowing"}, {"measure": "Months to cover all target-rich at current pace", "value": 68.5631, "note": "Why cluster campaigns matter"}, {"measure": "Top 3 SKUs share of POS", "value": 0.358, "note": "Each tied to one anchor customer"}, {"measure": "Top 10 SKUs share of POS", "value": 0.6843, "note": null}, {"measure": "Top 3 segments share of POS", "value": 0.9589, "note": "Medium Mfg, Heavy Mfg, Transportation"}, {"measure": "Returns (credit lines)", "value": -7312.3, "note": "Mostly one Feb return (SGMX)"}, {"measure": "Returns as % of gross POS", "value": 0.0274, "note": null}, {"measure": "Branches flagged Pipeline fill", "value": 1.0, "note": null}, {"measure": "Branches flagged Bought, no POS", "value": 6.0, "note": null}, {"measure": "Lapsed 2025 branches", "value": 11.0, "note": "Win-back list"}, {"measure": "POS dollars with no product group", "value": 292.0, "note": "Close with the Valutek SKU list"}]};</script>
+
+<script>
+(function () {
+  var DATA = window.FZ_DATA, calcs = {}, cache = {}, draws = {}, order = [];
+  function data(id) {
+    if (DATA[id]) { var r = DATA[id]; return { status: 'ok', data: r, columns: r.length ? Object.keys(r[0]) : [] }; }
+    if (calcs[id]) {
+      if (!cache[id]) cache[id] = calcs[id].fn.apply(null, calcs[id].inputs.map(function (i) { return data(i).data; }));
+      return { status: 'ok', data: cache[id] };
+    }
+    return { status: 'missing', data: [] };
+  }
+  function run(name) {
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function (el) {
+      try { draws[name](el); } catch (e) { console.error(name, e); }
+    });
+  }
+  window.dash = {
+    colors: ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)'],
+    data: data,
+    calc: function (id, o) { calcs[id] = o; },
+    loader: function () {},
+    onData: function (fn) { fn(); },
+    params: function () { return {}; }, setParams: function () {}, resetParams: function () {}, setLink: function () {}, refresh: function () {},
+    draw: function (name, fn) {
+      if (fn) { if (!draws[name]) order.push(name); draws[name] = typeof fn === 'function' ? fn : function (el) { (fn.update || fn.mount)(el); }; if (window.FZ_READY) run(name); }
+      else if (draws[name]) run(name);
+    }
+  };
+  window.claude = { use: function (n) {
+    if (n !== 'downloads') return Promise.resolve(null);
+    return Promise.resolve({ save: function (o) {
+      var blob = o.data instanceof Blob ? o.data : new Blob([o.data]);
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = o.filename;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      return Promise.resolve({ status: 'saved' });
+    } });
+  } };
+  window.FZ_RUNALL = function () {
+    window.FZ_READY = true;
+    order.forEach(run);
+    var t, lastW = window.innerWidth;
+    window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; order.forEach(run); } }, 150); });
+  };
+})();
+</script>
+
+</head>
+<body>
+<div id="dash-root">
+<style>
+.fz { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.fz h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.fz h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.fz h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.fz p { margin: 0; }
+.fz-sub, .fz-note, .fz-kl, .fz-kd, .fz-cap { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.fz-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.fz-take { font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 62em; }
+.fz-take b { font-weight: var(--cds-font-weight-medium); }
+.fz-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.fz-btn { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.fz-btn[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.fz-seg { display: inline-flex; gap: 4px; }
+.fz-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.fz-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.fz-kpi { display: flex; flex-direction: column; gap: 4px; }
+.fz-kv { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+.fz-good { color: var(--color-ok); }
+.fz-bad { color: var(--color-bad); }
+.fz-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); }
+.fz-sechead { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-lg); }
+.fz-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--cds-gap-md); }
+.fz-ch { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.fz-chtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); }
+.fz-chart { min-height: 260px; width: 100%; position: relative; }
+.fz-chart.fz-tall { min-height: 320px; }
+.fz-chart svg { display: block; overflow: visible; }
+.fz-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.fz-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.fz-chart .domain { display: none; }
+.fz-chart .tick line { stroke: var(--cds-chart-grid); }
+.fz-chart .fz-vl { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.fz-legend { display: flex; flex-wrap: wrap; gap: 4px var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.fz-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--cds-chart-muted); }
+.fz-sw.fz-line { height: 3px; border-radius: 2px; width: 14px; }
+.fz-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); min-width: 150px; max-width: 260px; }
+.fz-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; color: var(--color-fg); }
+.fz-tip-r { display: flex; align-items: center; gap: 6px; color: var(--cds-text-secondary); }
+.fz-tip-r b { margin-left: auto; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; padding-left: 10px; }
+.fz-tip-r i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.fz-tablewrap { overflow-x: auto; }
+.fz-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.fz-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; white-space: nowrap; }
+.fz-table td { border-bottom: 1px solid var(--color-border-line); padding: 6px 8px; vertical-align: top; }
+.fz-table .n { text-align: right; white-space: nowrap; }
+.fz-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--color-fg) 3%, transparent); }
+.fz-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); }
+.fz-mini .fz-card { padding: var(--cds-pad-md); }
+.fz-mini .fz-kv { font-size: var(--cds-font-size-heading); }
+.fz-drillsum { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; }
+.fz-drillsum b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.fz-dot { cursor: pointer; }
+.fz details summary { cursor: pointer; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.fz details dl { font-size: var(--cds-font-size-caption); display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: var(--cds-gap-sm) 0 0; }
+.fz details dt { font-weight: var(--cds-font-weight-medium); }
+.fz details dd { margin: 0; color: var(--color-fg-muted); }
+.fz-chtop { justify-content: flex-start; }
+.fz-chtop h3 { margin-right: auto; }
+.fz-btn:disabled { opacity: 0.5; cursor: default; }
+@media print { .fz-nav, .fz-seg, .fz-pick, .fz-save { display: none; } }
+</style>
+
+<div class="fz">
+  <header class="fz-head" id="top">
+    <h1>Fastenal Channel: In the Door vs Out the Door</h1>
+    <p class="fz-sub">Valutek sales to Fastenal (in the door, Syspro) against Fastenal sales to end customers (POS, at Fastenal cost, so both are Valutek-price dollars). 2026 year to date, data through <span data-draw="thru" data-source="kpis" data-field="latest_month" data-row="0">—</span>.</p>
+    <p class="fz-take" id="takeaway">In-the-door sales are <b data-draw="tk_growth" data-source="kpis" data-field="indoor_growth" data-row="0">—</b> on the same months of 2025, and branches new in 2026 supplied <b data-draw="tk_newshare" data-source="newbiz" data-field="new_share" data-row="0">—</b> of this year's dollars. End customers have pulled through <b data-draw="tk_st" data-source="kpis" data-field="sell_through" data-row="0">—</b> of what Fastenal bought, and in the latest month POS ran <b data-draw="tk_dir">—</b> in the door, at <b data-draw="tk_lst" data-source="kpis" data-field="latest_sell_through" data-row="0">—</b> sell-through.</p>
+    <nav class="fz-nav" aria-label="Sections">
+      <button type="button" class="fz-btn" data-go="perf">Overall performance</button>
+      <button type="button" class="fz-btn" data-go="drivers">Key drivers</button>
+      <button type="button" class="fz-btn" data-go="newbiz-sec">New business</button>
+      <button type="button" class="fz-btn" data-go="pos-sec">POS vs in the door</button>
+      <button type="button" class="fz-btn" data-go="watch-sec">Watchlist</button>
+    </nav>
+  </header>
+
+  <div class="fz-kpis" id="kpis">
+    <div class="fz-card fz-kpi" id="kpi-indoor">
+      <div class="fz-kl">In the door, YTD</div>
+      <div class="fz-kv" data-draw="k_indoor" data-source="kpis" data-field="indoor_ytd" data-row="0">—</div>
+      <div class="fz-kd"><span data-draw="k_indoor_g" data-source="kpis" data-field="indoor_growth" data-row="0">—</span> vs same months 2025 (<span data-draw="k_in25" data-source="kpis" data-field="indoor_2025" data-row="0">—</span>)</div>
+    </div>
+    <div class="fz-card fz-kpi" id="kpi-pos">
+      <div class="fz-kl">POS out the door, YTD</div>
+      <div class="fz-kv" data-draw="k_pos" data-source="kpis" data-field="pos_ytd" data-row="0">—</div>
+      <div class="fz-kd">Latest month <span data-draw="k_lpos" data-source="kpis" data-field="latest_pos" data-row="0">—</span>, <span data-draw="k_posx" data-source="kpis" data-field="pos_growth_x" data-row="0">—</span> January's level</div>
+    </div>
+    <div class="fz-card fz-kpi" id="kpi-st">
+      <div class="fz-kl">Cumulative sell-through</div>
+      <div class="fz-kv" data-draw="k_st" data-source="kpis" data-field="sell_through" data-row="0">—</div>
+      <div class="fz-kd"><span data-draw="k_stx" data-source="kpis" data-field="st_excl_fill" data-row="0">—</span> without pipeline-fill branches</div>
+    </div>
+    <div class="fz-card fz-kpi" id="kpi-gap">
+      <div class="fz-kl">Inventory gap (in minus POS)</div>
+      <div class="fz-kv" data-draw="k_gap" data-source="kpis" data-field="gap" data-row="0">—</div>
+      <div class="fz-kd">Peak <span data-draw="k_pgap" data-source="kpis" data-field="peak_gap" data-row="0">—</span> in <span data-draw="k_pmon" data-source="kpis" data-field="peak_month" data-row="0">—</span></div>
+    </div>
+    <div class="fz-card fz-kpi" id="kpi-branches">
+      <div class="fz-kl">Branches bought, YTD</div>
+      <div class="fz-kv" data-draw="k_br" data-source="kpis" data-field="branches" data-row="0">—</div>
+      <div class="fz-kd"><span data-draw="k_nbr" data-source="kpis" data-field="new_branches_latest" data-row="0">—</span> new in the latest month, <span data-draw="k_tgt" data-source="kpis" data-field="target_share" data-row="0">—</span> of 745 target-rich</div>
+    </div>
+    <div class="fz-card fz-kpi" id="kpi-customers">
+      <div class="fz-kl">End customers, YTD</div>
+      <div class="fz-kv" data-draw="k_cu" data-source="kpis" data-field="customers" data-row="0">—</div>
+      <div class="fz-kd"><span data-draw="k_acu" data-source="kpis" data-field="active_customers" data-row="0">—</span> active in the latest month, up from <span data-draw="k_acu1" data-source="kpis" data-field="active_customers_first" data-row="0">—</span> in January</div>
+    </div>
+  </div>
+
+  <section class="fz-sec" id="perf">
+    <div class="fz-sechead">
+      <h2>Overall performance</h2>
+      <p class="fz-sub">What Fastenal bought from Valutek each month, against what Fastenal sold to end customers.</p>
+    </div>
+    <div class="fz-card fz-ch" id="trend-card">
+      <div class="fz-chtop">
+        <h3>In the door vs POS, by month</h3>
+        <div class="fz-seg" role="group" aria-label="View">
+          <button type="button" class="fz-btn" data-trend="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="fz-btn" data-trend="cumulative" aria-pressed="false">Cumulative</button>
+        </div>
+        <button type="button" class="fz-btn fz-save" data-save hidden>Save</button>
+      </div>
+      <div class="fz-legend">
+        <span><i class="fz-sw" data-c="in25"></i>In the door 2025</span>
+        <span><i class="fz-sw" data-c="in26"></i>In the door 2026</span>
+        <span><i class="fz-sw fz-line" data-c="pos"></i>POS 2026</span>
+      </div>
+      <div class="fz-chart fz-tall dash-skeleton" data-draw="trend" data-source="monthly" id="trend"></div>
+      <p class="fz-cap">Fastenal buys ahead of demand and in batches, so in-the-door months are lumpy. The cumulative view is the cleaner read.</p>
+    </div>
+    <div class="fz-card fz-ch" id="activity-card">
+      <div class="fz-chtop"><h3>The engine is widening: active stores and customers each month</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+      <div class="fz-legend">
+        <span><i class="fz-sw fz-line" data-c="c0"></i>Active POS stores</span>
+        <span><i class="fz-sw fz-line" data-c="c1"></i>Active in-door branches</span>
+        <span><i class="fz-sw fz-line" data-c="c2"></i>Active end customers</span>
+      </div>
+      <div class="fz-chart dash-skeleton" data-draw="activity" data-source="monthly" id="activity"></div>
+    </div>
+  </section>
+
+  <section class="fz-sec" id="drivers">
+    <div class="fz-sechead">
+      <h2>Key business drivers</h2>
+      <p class="fz-sub">Where the growth in in-the-door sales came from, and which products and segments carry it.</p>
+    </div>
+    <div class="fz-card fz-ch" id="bridge-card">
+      <div class="fz-chtop"><h3>Growth bridge: 2025 to 2026 in-the-door sales, same months</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+      <div class="fz-legend">
+        <span><i class="fz-sw" data-c="in26"></i>Total</span>
+        <span><i class="fz-sw" data-c="ok"></i>Added</span>
+        <span><i class="fz-sw" data-c="bad"></i>Lost</span>
+      </div>
+      <div class="fz-chart dash-skeleton" data-draw="bridge" data-source="bridge" id="bridge"></div>
+      <p class="fz-cap">Returning = bought in both years. Lapsed = bought in 2025, nothing in the door in 2026. New = first in-door order in 2026.</p>
+    </div>
+    <div class="fz-grid2">
+      <div class="fz-card fz-ch" id="pg-card">
+        <div class="fz-chtop"><h3>Product groups: 2026 in the door vs POS</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+        <div class="fz-legend">
+          <span><i class="fz-sw" data-c="in26"></i>In the door 2026</span>
+          <span><i class="fz-sw" data-c="pos"></i>POS 2026</span>
+          <span>Label: in-door growth vs 2025</span>
+        </div>
+        <div class="fz-chart fz-tall dash-skeleton" data-draw="pg" data-source="product_groups" id="pg"></div>
+      </div>
+      <div class="fz-card fz-ch" id="seg-card">
+        <div class="fz-chtop"><h3>End-customer segments, share of POS</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+        <div class="fz-chart dash-skeleton" data-draw="seg" data-source="seg_top" id="seg"></div>
+        <p class="fz-cap">Segment is the Fastenal marketing code on each POS line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fz-sec" id="newbiz-sec">
+    <div class="fz-sechead">
+      <h2>New business</h2>
+      <p class="fz-sub">Branches buying Valutek for the first time in 2026, and the end customers behind them.</p>
+    </div>
+    <div class="fz-mini" id="newbiz-tiles">
+      <div class="fz-card fz-kpi"><div class="fz-kl">New branches in 2026</div><div class="fz-kv" data-draw="n_cnt" data-source="newbiz" data-field="new_count" data-row="0">—</div></div>
+      <div class="fz-card fz-kpi"><div class="fz-kl">Their in-door sales</div><div class="fz-kv" data-draw="n_in" data-source="newbiz" data-field="new_indoor" data-row="0">—</div><div class="fz-kd"><span data-draw="n_share" data-source="newbiz" data-field="new_share" data-row="0">—</span> of 2026 in the door</div></div>
+      <div class="fz-card fz-kpi"><div class="fz-kl">Their POS</div><div class="fz-kv" data-draw="n_pos" data-source="newbiz" data-field="new_pos" data-row="0">—</div><div class="fz-kd"><span data-draw="n_st" data-source="newbiz" data-field="new_st" data-row="0">—</span> sell-through</div></div>
+      <div class="fz-card fz-kpi"><div class="fz-kl">Second-order rate</div><div class="fz-kv" data-draw="n_so" data-source="kpis" data-field="second_order" data-row="0">—</div><div class="fz-kd">Buying branches that came back at least once</div></div>
+      <div class="fz-card fz-kpi"><div class="fz-kl">Average new branches a month</div><div class="fz-kv" data-draw="n_avg" data-source="kpis" data-field="avg_new_branches" data-row="0">—</div><div class="fz-kd">12.25 a month would reach 250 target-rich branches in a year</div></div>
+    </div>
+    <div class="fz-card fz-ch" id="grow-card">
+      <div class="fz-chtop">
+        <h3>New each month, and the running total</h3>
+        <div class="fz-seg" role="group" aria-label="Measure">
+          <button type="button" class="fz-btn" data-grow="branches" aria-pressed="true">Branches</button>
+          <button type="button" class="fz-btn" data-grow="customers" aria-pressed="false">End customers</button>
+        </div>
+        <button type="button" class="fz-btn fz-save" data-save hidden>Save</button>
+      </div>
+      <div class="fz-legend">
+        <span><i class="fz-sw" data-c="in26"></i>New in the month</span>
+        <span><i class="fz-sw fz-line" data-c="pos"></i>Running total (right axis)</span>
+      </div>
+      <div class="fz-chart dash-skeleton" data-draw="grow" data-source="monthly" id="grow"></div>
+    </div>
+    <div class="fz-card fz-ch" id="newtable-card">
+      <h3>Top 10 new branches by 2026 in-door sales</h3>
+      <div class="fz-tablewrap">
+        <table class="fz-table" data-source="branches" data-row-key="code" id="newtable">
+          <thead><tr><th data-field="code">Code</th><th data-field="branch">Branch</th><th data-field="indoor_ytd" class="n">In the door</th><th data-field="pos_ytd" class="n">POS</th><th data-field="sell_through" class="n">Sell-through</th><th data-field="indoor_months" class="n">Months bought</th><th data-field="flag">Flag</th></tr></thead>
+          <tbody data-draw="newtable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="fz-sec" id="pos-sec">
+    <div class="fz-sechead">
+      <h2>POS vs in the door</h2>
+      <p class="fz-sub">Sell-through is POS divided by in-the-door sales. Over 100% means Fastenal is drawing down stock; under 100% means it is building stock.</p>
+    </div>
+    <div class="fz-card fz-ch" id="st-card">
+      <div class="fz-chtop"><h3>Sell-through by month and cumulative</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+      <div class="fz-legend">
+        <span><i class="fz-sw" data-c="ok"></i>Month drew stock down</span>
+        <span><i class="fz-sw" data-c="muted"></i>Month built stock</span>
+        <span><i class="fz-sw fz-line" data-c="pos"></i>Cumulative sell-through</span>
+      </div>
+      <div class="fz-chart dash-skeleton" data-draw="st" data-source="monthly" id="st"></div>
+    </div>
+    <div class="fz-grid2">
+      <div class="fz-card fz-ch" id="scatter-card">
+        <div class="fz-chtop"><h3>Every branch: in the door vs POS, YTD</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+        <div class="fz-legend">
+          <span><i class="fz-sw" data-c="c0"></i>Balanced</span>
+          <span><i class="fz-sw" data-c="c1"></i>Drawing down</span>
+          <span><i class="fz-sw" data-c="c3"></i>Pipeline fill</span>
+          <span><i class="fz-sw" data-c="bad"></i>Bought, no POS</span>
+          <span><i class="fz-sw" data-c="muted"></i>POS only or lapsed</span>
+        </div>
+        <div class="fz-chart fz-tall dash-skeleton" data-draw="scatter" data-source="branches" id="scatter"></div>
+        <p class="fz-cap">Dots on the diagonal sold what they bought. Above it, POS ran ahead; below it, stock is sitting. Click a dot to see that branch by month.</p>
+      </div>
+      <div class="fz-card fz-ch" id="drill-card">
+        <div class="fz-chtop">
+          <h3>Branch by month</h3>
+          <select class="dash-select fz-pick" data-draw="branch_pick" data-source="branches" aria-label="Branch"></select>
+          <button type="button" class="fz-btn fz-save" data-save hidden>Save</button>
+        </div>
+        <div class="fz-legend">
+          <span><i class="fz-sw" data-c="in26"></i>In the door</span>
+          <span><i class="fz-sw" data-c="pos"></i>POS</span>
+        </div>
+        <div class="fz-chart dash-skeleton" data-draw="drill" data-source="branches" id="drill"></div>
+        <p class="fz-drillsum" data-draw="drill_sum" data-source="branches">—</p>
+      </div>
+    </div>
+    <div class="fz-card fz-ch" id="cust-card">
+      <div class="fz-chtop"><h3>Top 10 end customers by POS. The top 5 carry <span data-draw="c_top5" data-source="kpis" data-field="top5_share" data-row="0">—</span> of POS</h3><button type="button" class="fz-btn fz-save" data-save hidden>Save</button></div>
+      <div class="fz-chart fz-tall dash-skeleton" data-draw="cust" data-source="customers" id="cust"></div>
+      <p class="fz-cap">These anchors are the proof points to replicate at sister sites, and the concentration to protect.</p>
+    </div>
+  </section>
+
+  <section class="fz-sec" id="watch-sec">
+    <div class="fz-sechead">
+      <h2>Branch watchlist</h2>
+      <p class="fz-sub">Where to focus next. Reasons and moves are working hypotheses from the workbook.</p>
+    </div>
+    <div class="fz-card fz-ch" id="watch-card">
+      <div class="fz-tablewrap">
+        <table class="fz-table" data-source="watchlist" data-row-key="code" id="watchtable">
+          <thead><tr><th data-field="code">Code</th><th data-field="branch">Branch</th><th data-field="indoor_2026" class="n">In the door</th><th data-field="pos_2026" class="n">POS</th><th data-field="gap" class="n">Gap</th><th data-field="flag">Flag</th><th data-field="why">Why it matters</th><th data-field="next_move">Next move</th></tr></thead>
+          <tbody data-draw="watchtable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <details id="definitions">
+    <summary>Definitions and data notes</summary>
+    <dl>
+      <dt>In the door</dt><dd>Valutek net sales to Fastenal branches, from the Syspro Branch Sales Report.</dd>
+      <dt>POS (out the door)</dt><dd>Fastenal sales to end customers, valued at Fastenal's cost, which is Valutek's price, so it compares dollar for dollar with in the door.</dd>
+      <dt>Sell-through</dt><dd>POS divided by in-the-door sales for the same period.</dd>
+      <dt>Gap</dt><dd>In the door minus POS: net stock building up at Fastenal branches.</dd>
+      <dt>Pipeline fill</dt><dd>Large stocking buys at SPRI, SPOH and COMO; removing them gives the second sell-through figure.</dd>
+      <dt>Source</dt><dd>FASTENAL POS SALES, Nov 2026 YTD workbook (v12.08.26), all tie-out checks OK.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.FZ = (function () {
+  var MK = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  function money(v) {
+    if (v == null || isNaN(v)) return '—';
+    var a = Math.abs(v), s = v < 0 ? '-' : '';
+    if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return s + '$' + (a / 1e3).toFixed(1) + 'K';
+    return s + '$' + Math.round(a).toLocaleString('en-US');
+  }
+  function pct(v, d) { if (v == null || isNaN(v)) return '—'; return (v * 100).toFixed(d == null ? 1 : d) + '%'; }
+  function spct(v) { if (v == null || isNaN(v)) return '—'; return (v >= 0 ? '+' : '') + pct(v, 0); }
+  var state = { trend: 'monthly', grow: 'branches', branch: null };
+  function color(key) {
+    var c = dash.colors || [];
+    return ({ in26: c[0], pos: c[1], c0: c[0], c1: c[1], c2: c[2], c3: c[3], in25: 'var(--cds-chart-muted)', muted: 'var(--cds-chart-muted)', ok: 'var(--color-ok)', bad: 'var(--cds-chart-status-critical)' })[key] || 'var(--cds-chart-muted)';
+  }
+  function gate(el, id) {
+    var d = dash.data(id);
+    if (d.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') {
+      var p = document.createElement('p'); p.className = 'fz-note';
+      p.textContent = d.status === 'error' ? 'This part could not load its data.' : '';
+      el.replaceChildren(p);
+      return null;
+    }
+    el.replaceChildren();
+    return d.data;
+  }
+  function tip(el) {
+    var t = document.createElement('div'); t.className = 'fz-tip'; t.hidden = true; el.appendChild(t);
+    return {
+      show: function (title, lines, ev) {
+        t.replaceChildren();
+        var h = document.createElement('div'); h.className = 'fz-tip-h'; h.textContent = title; t.appendChild(h);
+        lines.forEach(function (l) {
+          var r = document.createElement('div'); r.className = 'fz-tip-r';
+          if (l[2]) { var i = document.createElement('i'); i.style.background = l[2]; r.appendChild(i); }
+          var a = document.createElement('span'); a.textContent = l[0];
+          var b = document.createElement('b'); b.textContent = l[1];
+          r.appendChild(a); r.appendChild(b); t.appendChild(r);
+        });
+        t.hidden = false;
+        var box = el.getBoundingClientRect();
+        var x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 14;
+        var tw = t.offsetWidth, th = t.offsetHeight;
+        if (x + tw > box.width) x = Math.max(0, ev.clientX - box.left - tw - 14);
+        if (y + th > box.height) y = Math.max(0, box.height - th);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide: function () { t.hidden = true; }
+    };
+  }
+  function textW(svg, labels) {
+    var g = svg.append('g'); var w = 0;
+    labels.forEach(function (l) { var t = g.append('text').text(l); w = Math.max(w, t.node().getComputedTextLength() || 0); });
+    g.remove(); return w;
+  }
+  function svgFor(el, h, label) {
+    return d3.select(el).append('svg').attr('width', el.clientWidth).attr('height', h).attr('role', 'img').attr('aria-label', label);
+  }
+  function txt(name, id, field, fmt, tone) {
+    dash.draw(name, function (el) {
+      var d = dash.data(id);
+      if (d.status !== 'ok' || !d.data || !d.data.length) { el.textContent = '—'; return; }
+      var v = d.data[0][field];
+      el.textContent = fmt(v);
+      if (tone) { el.classList.toggle('fz-good', tone(v) === 1); el.classList.toggle('fz-bad', tone(v) === -1); }
+    });
+  }
+  return { MK: MK, money: money, pct: pct, spct: spct, state: state, color: color, gate: gate, tip: tip, textW: textW, svgFor: svgFor, txt: txt };
+})();
+</script>
+
+<script>
+dash.calc('kpis', {
+  inputs: ['monthly', 'scorecard'],
+  title: 'Headline figures',
+  description: 'Year-to-date totals, growth on the same months of 2025, the peak gap and the latest month, from the monthly bridge and the scorecard.',
+  fn: function (monthly, scorecard) {
+    if (!monthly.length) return [];
+    var last = monthly[monthly.length - 1], first = monthly[0];
+    function sum(k) { return monthly.reduce(function (a, r) { return a + (+r[k] || 0); }, 0); }
+    function sc(m) { var r = scorecard.find(function (x) { return x.measure === m; }); return r ? +r.value : null; }
+    var peak = monthly.reduce(function (b, r) { return (+r.cum_gap > +b.cum_gap) ? r : b; }, first);
+    var in26 = sum('indoor_2026'), in25 = sum('indoor_2025'), pos = sum('pos_2026');
+    return [{
+      indoor_ytd: in26, indoor_2025: in25, indoor_growth: in26 / in25 - 1,
+      pos_ytd: pos, sell_through: pos / in26, gap: in26 - pos,
+      peak_gap: +peak.cum_gap, peak_month: peak.month,
+      latest_month: last.month, latest_pos: +last.pos_2026, latest_indoor: +last.indoor_2026,
+      latest_sell_through: +last.monthly_sell_through, pos_growth_x: last.pos_2026 / first.pos_2026,
+      branches: +last.cum_branches, new_branches_latest: +last.new_indoor_branches,
+      avg_new_branches: sum('new_indoor_branches') / monthly.length,
+      customers: +last.cum_customers, active_customers: +last.active_customers, active_customers_first: +first.active_customers,
+      st_excl_fill: sc('Sell-through excl. pipeline-fill branches'), target_share: sc('Share of target-rich branches'),
+      second_order: sc('Second-order rate'), top5_share: sc('Anchor customers share of POS (top 5)')
+    }];
+  }
+});
+
+dash.calc('newbiz', {
+  inputs: ['branches'],
+  title: 'New vs returning branches',
+  description: 'Branches split by whether they bought in the door in 2025, with their 2026 in-door sales, POS and sell-through.',
+  fn: function (branches) {
+    function pick(st) { return branches.filter(function (b) { return b.status === st; }); }
+    function sum(rows, k) { return rows.reduce(function (a, b) { return a + (+b[k] || 0); }, 0); }
+    var nw = pick('New in 2026'), rt = pick('Returning'), lp = pick('Lapsed');
+    var all = sum(branches, 'indoor_ytd');
+    return [{
+      new_count: nw.length, new_indoor: sum(nw, 'indoor_ytd'), new_share: sum(nw, 'indoor_ytd') / all,
+      new_pos: sum(nw, 'pos_ytd'), new_st: sum(nw, 'pos_ytd') / sum(nw, 'indoor_ytd'),
+      returning_count: rt.length, returning_2025: sum(rt, 'indoor_2025'), returning_2026: sum(rt, 'indoor_ytd'),
+      lapsed_count: lp.length, lapsed_2025: sum(lp, 'indoor_2025')
+    }];
+  }
+});
+
+dash.calc('bridge', {
+  inputs: ['branches'],
+  title: 'Growth bridge',
+  description: 'In-the-door sales for the same months of 2025, plus the change from returning branches, minus lapsed branches, plus new 2026 branches.',
+  fn: function (branches) {
+    function sum(st, k) { return branches.filter(function (b) { return !st || b.status === st; }).reduce(function (a, b) { return a + (+b[k] || 0); }, 0); }
+    function cnt(st) { return branches.filter(function (b) { return b.status === st; }).length; }
+    return [
+      { step: '2025, same months', value: sum(null, 'indoor_2025'), kind: 'total', branches: cnt('Returning') + cnt('Lapsed') },
+      { step: 'Lapsed branches', value: -sum('Lapsed', 'indoor_2025'), kind: 'delta', branches: cnt('Lapsed') },
+      { step: 'Returning growth', value: sum('Returning', 'indoor_ytd') - sum('Returning', 'indoor_2025'), kind: 'delta', branches: cnt('Returning') },
+      { step: 'New 2026 branches', value: sum('New in 2026', 'indoor_ytd'), kind: 'delta', branches: cnt('New in 2026') },
+      { step: '2026 YTD', value: sum(null, 'indoor_ytd'), kind: 'total', branches: cnt('Returning') + cnt('New in 2026') }
+    ];
+  }
+});
+
+dash.calc('seg_top', {
+  inputs: ['segments'],
+  title: 'Top segments',
+  description: 'The five largest end-customer segments by POS, with all others combined.',
+  fn: function (segments) {
+    var s = segments.slice().sort(function (a, b) { return b.pos_ytd - a.pos_ytd; });
+    var tot = s.reduce(function (a, r) { return a + (+r.pos_ytd || 0); }, 0);
+    var top = s.slice(0, 5).map(function (r) { return { segment: r.segment, pos_ytd: +r.pos_ytd, share: r.pos_ytd / tot }; });
+    var rest = s.slice(5).reduce(function (a, r) { return a + (+r.pos_ytd || 0); }, 0);
+    top.push({ segment: 'All other (' + (s.length - 5) + ')', pos_ytd: rest, share: rest / tot });
+    return top;
+  }
+});
+</script>
+
+<script>
+(function () {
+  document.querySelectorAll('.fz-sw[data-c]').forEach(function (s) { s.style.background = FZ.color(s.getAttribute('data-c')); });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () { var t = document.getElementById(b.getAttribute('data-go')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  document.querySelectorAll('[data-trend]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      FZ.state.trend = b.getAttribute('data-trend');
+      document.querySelectorAll('[data-trend]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      dash.draw('trend');
+    });
+  });
+  document.querySelectorAll('[data-grow]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      FZ.state.grow = b.getAttribute('data-grow');
+      document.querySelectorAll('[data-grow]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      dash.draw('grow');
+    });
+  });
+
+  var M = FZ.money, P = FZ.pct;
+  function sign(v) { return v > 0 ? 1 : v < 0 ? -1 : 0; }
+  FZ.txt('thru', 'kpis', 'latest_month', function (v) { return v + ' 2026'; });
+  FZ.txt('tk_growth', 'kpis', 'indoor_growth', function (v) { return (v >= 0 ? 'up ' : 'down ') + P(Math.abs(v), 0); }, sign);
+  FZ.txt('tk_newshare', 'newbiz', 'new_share', function (v) { return P(v, 0); });
+  FZ.txt('tk_st', 'kpis', 'sell_through', function (v) { return P(v, 1); });
+  FZ.txt('tk_dir', 'kpis', 'latest_sell_through', function (v) { return v >= 1 ? 'above' : 'below'; });
+  FZ.txt('tk_lst', 'kpis', 'latest_sell_through', function (v) { return P(v, 0); });
+  FZ.txt('k_indoor', 'kpis', 'indoor_ytd', M);
+  FZ.txt('k_indoor_g', 'kpis', 'indoor_growth', FZ.spct, sign);
+  FZ.txt('k_in25', 'kpis', 'indoor_2025', M);
+  FZ.txt('k_pos', 'kpis', 'pos_ytd', M);
+  FZ.txt('k_lpos', 'kpis', 'latest_pos', M);
+  FZ.txt('k_posx', 'kpis', 'pos_growth_x', function (v) { return v.toFixed(1) + 'x'; });
+  FZ.txt('k_st', 'kpis', 'sell_through', function (v) { return P(v, 1); });
+  FZ.txt('k_stx', 'kpis', 'st_excl_fill', function (v) { return P(v, 1); });
+  FZ.txt('k_gap', 'kpis', 'gap', M);
+  FZ.txt('k_pgap', 'kpis', 'peak_gap', M);
+  FZ.txt('k_pmon', 'kpis', 'peak_month', function (v) { return v; });
+  FZ.txt('k_br', 'kpis', 'branches', function (v) { return String(v); });
+  FZ.txt('k_nbr', 'kpis', 'new_branches_latest', function (v) { return String(v); });
+  FZ.txt('k_tgt', 'kpis', 'target_share', function (v) { return P(v, 1); });
+  FZ.txt('k_cu', 'kpis', 'customers', function (v) { return String(v); });
+  FZ.txt('k_acu', 'kpis', 'active_customers', function (v) { return String(v); });
+  FZ.txt('k_acu1', 'kpis', 'active_customers_first', function (v) { return String(v); });
+  FZ.txt('n_cnt', 'newbiz', 'new_count', function (v) { return String(v); });
+  FZ.txt('n_in', 'newbiz', 'new_indoor', M);
+  FZ.txt('n_share', 'newbiz', 'new_share', function (v) { return P(v, 1); });
+  FZ.txt('n_pos', 'newbiz', 'new_pos', M);
+  FZ.txt('n_st', 'newbiz', 'new_st', function (v) { return P(v, 1); });
+  FZ.txt('n_so', 'kpis', 'second_order', function (v) { return P(v, 1); });
+  FZ.txt('n_avg', 'kpis', 'avg_new_branches', function (v) { return v.toFixed(1); });
+  FZ.txt('c_top5', 'kpis', 'top5_share', function (v) { return P(v, 0); });
+})();
+</script>
+
+<script>
+/* Overall: monthly / cumulative trend */
+dash.draw('trend', function (el) {
+  var rows = FZ.gate(el, 'monthly'); if (!rows) return;
+  var mode = FZ.state.trend, H = 320, W = el.clientWidth;
+  var c25 = 0, c26 = 0, cp = 0;
+  var pts = rows.map(function (r) {
+    c25 += +r.indoor_2025 || 0; c26 += +r.indoor_2026 || 0; cp += +r.pos_2026 || 0;
+    return mode === 'monthly'
+      ? { m: r.month, a: +r.indoor_2025, b: +r.indoor_2026, p: +r.pos_2026, st: +r.monthly_sell_through }
+      : { m: r.month, a: c25, b: c26, p: cp, st: cp / c26 };
+  });
+  var svg = FZ.svgFor(el, H, mode === 'monthly' ? 'Monthly in-the-door sales for 2025 and 2026 as bars, with 2026 POS as a line' : 'Cumulative in-the-door sales for 2025 and 2026 and cumulative POS as lines');
+  var max = d3.max(pts, function (d) { return Math.max(d.a, d.b, d.p); }) || 1;
+  var y = d3.scaleLinear().domain([0, max * 1.08]).nice();
+  var ticks = y.ticks(5), fmt = function (v) { return FZ.money(v); };
+  var L = FZ.textW(svg, ticks.map(fmt)) + 10, m = { t: 10, r: 8, b: 26, l: L };
+  y.range([H - m.b, m.t]);
+  var x = d3.scaleBand().domain(pts.map(function (d) { return d.m; })).range([m.l, W - m.r]).padding(0.22);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickFormat(fmt).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  var line = d3.line().x(function (d) { return x(d.m) + x.bandwidth() / 2; });
+  if (mode === 'monthly') {
+    var xi = d3.scaleBand().domain(['a', 'b']).range([0, x.bandwidth()]).padding(0.08);
+    var g = svg.append('g');
+    ['a', 'b'].forEach(function (k) {
+      g.selectAll('rect.' + k).data(pts).join('rect').attr('class', k)
+        .attr('x', function (d) { return x(d.m) + xi(k); }).attr('width', xi.bandwidth())
+        .attr('y', function (d) { return y(Math.max(0, d[k])); }).attr('height', function (d) { return Math.abs(y(0) - y(d[k])); })
+        .attr('rx', 2).style('fill', FZ.color(k === 'a' ? 'in25' : 'in26'));
+    });
+    svg.append('path').datum(pts).attr('d', line.y(function (d) { return y(d.p); })).style('fill', 'none').style('stroke', FZ.color('pos')).style('stroke-width', 2.5);
+  } else {
+    [['a', 'in25', '4 3'], ['b', 'in26', null], ['p', 'pos', null]].forEach(function (s) {
+      svg.append('path').datum(pts).attr('d', d3.line().x(function (d) { return x(d.m) + x.bandwidth() / 2; }).y(function (d) { return y(d[s[0]]); })(pts))
+        .style('fill', 'none').style('stroke', FZ.color(s[1])).style('stroke-width', 2.5).style('stroke-dasharray', s[2]);
+    });
+    var lastp = pts[pts.length - 1];
+    svg.append('text').attr('class', 'fz-vl').attr('x', x(lastp.m) + x.bandwidth() / 2).attr('y', y(lastp.b) - 8).attr('text-anchor', 'end').text(FZ.money(lastp.b));
+    svg.append('text').attr('class', 'fz-vl').attr('x', x(lastp.m) + x.bandwidth() / 2).attr('y', y(lastp.p) + 16).attr('text-anchor', 'end').text(FZ.money(lastp.p));
+  }
+  svg.append('g').selectAll('circle').data(pts).join('circle')
+    .attr('cx', function (d) { return x(d.m) + x.bandwidth() / 2; }).attr('cy', function (d) { return y(d.p); }).attr('r', 3.5)
+    .style('fill', FZ.color('pos'));
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(pts).join('rect')
+    .attr('x', function (d) { return x(d.m) - x.step() * x.paddingInner() / 2; }).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+    .style('fill', 'transparent')
+    .on('pointermove', function (ev, d) {
+      tp.show(d.m + (mode === 'monthly' ? '' : ' (cumulative)'), [
+        ['In the door 2025', FZ.money(d.a), FZ.color('in25')],
+        ['In the door 2026', FZ.money(d.b), FZ.color('in26')],
+        ['POS 2026', FZ.money(d.p), FZ.color('pos')],
+        ['Sell-through', FZ.pct(d.st, 0)]
+      ], ev);
+    }).on('pointerleave', function () { tp.hide(); });
+});
+
+/* Overall: activity lines */
+dash.draw('activity', function (el) {
+  var rows = FZ.gate(el, 'monthly'); if (!rows) return;
+  var H = 260, W = el.clientWidth;
+  var svg = FZ.svgFor(el, H, 'Active POS stores, active in-door branches and active end customers by month');
+  var keys = [['active_pos_stores', 'c0', 'Active POS stores'], ['active_indoor_branches', 'c1', 'Active in-door branches'], ['active_customers', 'c2', 'Active end customers']];
+  var max = d3.max(rows, function (r) { return d3.max(keys, function (k) { return +r[k[0]]; }); }) || 1;
+  var y = d3.scaleLinear().domain([0, max * 1.1]).nice(); var ticks = y.ticks(5);
+  var m = { t: 10, r: 30, b: 26, l: FZ.textW(svg, ticks.map(String)) + 10 };
+  y.range([H - m.b, m.t]);
+  var x = d3.scalePoint().domain(rows.map(function (r) { return r.month; })).range([m.l + 10, W - m.r]);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  var lr = rows[rows.length - 1], ends = [];
+  keys.forEach(function (k) {
+    svg.append('path').datum(rows).attr('d', d3.line().x(function (r) { return x(r.month); }).y(function (r) { return y(+r[k[0]]); }))
+      .style('fill', 'none').style('stroke', FZ.color(k[1])).style('stroke-width', 2.5);
+    ends.push({ v: lr[k[0]], y: y(+lr[k[0]]) + 4 });
+  });
+  ends.sort(function (a, b) { return a.y - b.y; });
+  for (var i = 1; i < ends.length; i++) { if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14; }
+  ends.forEach(function (e) { svg.append('text').attr('class', 'fz-vl').attr('x', x(lr.month) + 6).attr('y', e.y).text(e.v); });
+  var tp = FZ.tip(el), step = x.step();
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', function (r) { return x(r.month) - step / 2; }).attr('width', step).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev, r) { tp.show(r.month, keys.map(function (k) { return [k[2], String(r[k[0]]), FZ.color(k[1])]; }), ev); })
+    .on('pointerleave', function () { tp.hide(); });
+});
+
+/* Drivers: growth bridge */
+dash.draw('bridge', function (el) {
+  var rows = FZ.gate(el, 'bridge'); if (!rows || !rows.length) return;
+  var H = 280, W = el.clientWidth;
+  var svg = FZ.svgFor(el, H, 'Waterfall from 2025 in-the-door sales to 2026, showing lapsed, returning and new branches');
+  var run = 0;
+  var bars = rows.map(function (r) {
+    var v = +r.value, y0, y1;
+    if (r.kind === 'total') { y0 = 0; y1 = v; run = v; } else { y0 = run; y1 = run + v; run = y1; }
+    return { step: r.step, v: v, y0: Math.min(y0, y1), y1: Math.max(y0, y1), kind: r.kind, n: r.branches };
+  });
+  var y = d3.scaleLinear().domain([0, d3.max(bars, function (b) { return b.y1; }) * 1.12]).nice(); var ticks = y.ticks(5);
+  var m = { t: 18, r: 8, b: 40, l: FZ.textW(svg, ticks.map(FZ.money)) + 10 };
+  y.range([H - m.b, m.t]);
+  var x = d3.scaleBand().domain(bars.map(function (b) { return b.step; })).range([m.l, W - m.r]).padding(0.3);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickFormat(FZ.money).tickSize(-(W - m.l - m.r)));
+  var xa = svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  xa.selectAll('.tick text').each(function () {
+    var t = d3.select(this), words = t.text().split(' '); if (x.bandwidth() > 110 || words.length < 2) return;
+    var half = Math.ceil(words.length / 2); t.text(null);
+    t.append('tspan').attr('x', 0).attr('dy', '0.71em').text(words.slice(0, half).join(' '));
+    t.append('tspan').attr('x', 0).attr('dy', '1.2em').text(words.slice(half).join(' '));
+  });
+  svg.append('g').selectAll('rect').data(bars).join('rect')
+    .attr('x', function (b) { return x(b.step); }).attr('width', x.bandwidth())
+    .attr('y', function (b) { return y(b.y1); }).attr('height', function (b) { return Math.max(1, y(b.y0) - y(b.y1)); }).attr('rx', 2)
+    .style('fill', function (b) { return b.kind === 'total' ? FZ.color('in26') : (b.v >= 0 ? FZ.color('ok') : FZ.color('bad')); });
+  svg.append('g').selectAll('text').data(bars).join('text').attr('class', 'fz-vl').attr('text-anchor', 'middle')
+    .attr('x', function (b) { return x(b.step) + x.bandwidth() / 2; }).attr('y', function (b) { return y(b.y1) - 5; })
+    .text(function (b) { return (b.kind === 'delta' && b.v > 0 ? '+' : '') + FZ.money(b.v); });
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(bars).join('rect')
+    .attr('x', function (b) { return x(b.step); }).attr('width', x.bandwidth()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev, b) { tp.show(b.step, [[b.kind === 'total' ? 'In the door' : 'Change', FZ.money(b.v)], ['Branches', String(b.n)]], ev); })
+    .on('pointerleave', function () { tp.hide(); });
+});
+
+/* Drivers: product groups */
+dash.draw('pg', function (el) {
+  var rows = FZ.gate(el, 'product_groups'); if (!rows) return;
+  rows = rows.slice().sort(function (a, b) { return (+b.indoor_2026 || 0) - (+a.indoor_2026 || 0); });
+  var W = el.clientWidth, rowH = 30, m = { t: 6, r: 52, b: 22 };
+  var H = m.t + m.b + rows.length * rowH;
+  var svg = FZ.svgFor(el, H, '2026 in-the-door sales and POS by product group');
+  m.l = FZ.textW(svg, rows.map(function (r) { return r.product_group; })) + 10;
+  var max = d3.max(rows, function (r) { return Math.max(+r.indoor_2026 || 0, +r.pos_2026 || 0); }) || 1;
+  var x = d3.scaleLinear().domain([0, max]).nice().range([m.l, W - m.r]);
+  var y = d3.scaleBand().domain(rows.map(function (r) { return r.product_group; })).range([m.t, H - m.b]).padding(0.2);
+  var yi = d3.scaleBand().domain(['i', 'p']).range([0, y.bandwidth()]).padding(0.05);
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 80))).tickFormat(FZ.money).tickSize(-(H - m.t - m.b)));
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickSize(0).tickPadding(6));
+  [['i', 'indoor_2026', 'in26'], ['p', 'pos_2026', 'pos']].forEach(function (s) {
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', m.l).attr('y', function (r) { return y(r.product_group) + yi(s[0]); }).attr('height', yi.bandwidth())
+      .attr('width', function (r) { return Math.max(0, x(+r[s[1]] || 0) - m.l); }).attr('rx', 2).style('fill', FZ.color(s[2]));
+  });
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'fz-vl')
+    .attr('x', W - m.r + 6).attr('y', function (r) { return y(r.product_group) + y.bandwidth() / 2 + 4; })
+    .text(function (r) { var g = r.indoor_growth; return g == null ? 'new' : (g > 9.99 ? '>999%' : FZ.spct(g)); });
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', m.l).attr('width', W - m.l - m.r).attr('y', function (r) { return y(r.product_group); }).attr('height', y.bandwidth()).style('fill', 'transparent')
+    .on('pointermove', function (ev, r) {
+      tp.show(r.product_group, [
+        ['In the door 2026', FZ.money(+r.indoor_2026), FZ.color('in26')], ['POS 2026', FZ.money(+r.pos_2026), FZ.color('pos')],
+        ['In the door 2025', FZ.money(+r.indoor_2025)], ['Sell-through', r.sell_through == null ? '—' : FZ.pct(+r.sell_through, 0)],
+        ['Read', r.read || '']
+      ], ev);
+    }).on('pointerleave', function () { tp.hide(); });
+});
+
+/* Drivers: segments */
+dash.draw('seg', function (el) {
+  var rows = FZ.gate(el, 'seg_top'); if (!rows) return;
+  var W = el.clientWidth, rowH = 34, m = { t: 4, r: 90, b: 4 };
+  var H = m.t + m.b + rows.length * rowH;
+  var svg = FZ.svgFor(el, H, 'Share of POS by end-customer segment');
+  m.l = Math.min(W * 0.45, FZ.textW(svg, rows.map(function (r) { return r.segment; })) + 10);
+  var x = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return r.share; }) || 1]).range([m.l, W - m.r]);
+  var y = d3.scaleBand().domain(rows.map(function (r) { return r.segment; })).range([m.t, H - m.b]).padding(0.25);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickSize(0).tickPadding(6));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', m.l).attr('y', function (r) { return y(r.segment); })
+    .attr('height', y.bandwidth()).attr('width', function (r) { return Math.max(1, x(r.share) - m.l); }).attr('rx', 2)
+    .style('fill', function (r, i) { return i < 5 ? FZ.color('pos') : FZ.color('muted'); });
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'fz-vl')
+    .attr('x', function (r) { return x(r.share) + 6; }).attr('y', function (r) { return y(r.segment) + y.bandwidth() / 2 + 4; })
+    .text(function (r) { return FZ.pct(r.share, 0) + '  ' + FZ.money(r.pos_ytd); });
+});
+
+/* New business: new per month + running total */
+dash.draw('grow', function (el) {
+  var rows = FZ.gate(el, 'monthly'); if (!rows) return;
+  var isB = FZ.state.grow === 'branches';
+  var nk = isB ? 'new_indoor_branches' : 'new_customers', ck = isB ? 'cum_branches' : 'cum_customers';
+  var H = 270, W = el.clientWidth;
+  var svg = FZ.svgFor(el, H, isB ? 'New in-door branches each month as bars, with the running total of branches as a line' : 'New end customers each month as bars, with the running total as a line');
+  var y = d3.scaleLinear().domain([0, (d3.max(rows, function (r) { return +r[nk]; }) || 1) * 1.15]).nice();
+  var y2 = d3.scaleLinear().domain([0, (d3.max(rows, function (r) { return +r[ck]; }) || 1) * 1.08]).nice();
+  var t1 = y.ticks(5), t2 = y2.ticks(5);
+  var m = { t: 16, b: 26, l: FZ.textW(svg, t1.map(String)) + 10, r: FZ.textW(svg, t2.map(String)) + 12 };
+  y.range([H - m.b, m.t]); y2.range([H - m.b, m.t]);
+  var x = d3.scaleBand().domain(rows.map(function (r) { return r.month; })).range([m.l, W - m.r]).padding(0.3);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(t1).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(' + (W - m.r) + ',0)').call(d3.axisRight(y2).tickValues(t2).tickSize(0).tickPadding(6));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', function (r) { return x(r.month); }).attr('width', x.bandwidth())
+    .attr('y', function (r) { return y(+r[nk]); }).attr('height', function (r) { return y(0) - y(+r[nk]); }).attr('rx', 2).style('fill', FZ.color('in26'));
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'fz-vl').attr('text-anchor', 'middle')
+    .attr('x', function (r) { return x(r.month) + x.bandwidth() / 2; }).attr('y', function (r) { return y(+r[nk]) - 4; }).text(function (r) { return r[nk]; });
+  svg.append('path').datum(rows).attr('d', d3.line().x(function (r) { return x(r.month) + x.bandwidth() / 2; }).y(function (r) { return y2(+r[ck]); }))
+    .style('fill', 'none').style('stroke', FZ.color('pos')).style('stroke-width', 2.5);
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', function (r) { return x(r.month) - x.step() * x.paddingInner() / 2; }).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev, r) { tp.show(r.month, [['New in the month', String(r[nk]), FZ.color('in26')], ['Running total', String(r[ck]), FZ.color('pos')]], ev); })
+    .on('pointerleave', function () { tp.hide(); });
+});
+
+/* New business: top new branches table */
+dash.draw('newtable', function (tb) {
+  var d = dash.data('branches');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  var rows = d.data.filter(function (b) { return b.status === 'New in 2026'; }).sort(function (a, b) { return b.indoor_ytd - a.indoor_ytd; }).slice(0, 10);
+  tb.replaceChildren.apply(tb, rows.map(function (b) {
+    var tr = document.createElement('tr');
+    [[b.code], [b.branch.replace(/^\S+ - /, '')], [FZ.money(b.indoor_ytd), 'n'], [FZ.money(b.pos_ytd), 'n'], [b.sell_through == null ? '—' : FZ.pct(+b.sell_through, 0), 'n'], [String(b.indoor_months), 'n'], [b.flag || '']].forEach(function (c) {
+      var td = document.createElement('td'); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+/* POS vs in: sell-through */
+dash.draw('st', function (el) {
+  var rows = FZ.gate(el, 'monthly'); if (!rows) return;
+  var H = 260, W = el.clientWidth;
+  var svg = FZ.svgFor(el, H, 'Monthly sell-through as bars and cumulative sell-through as a line, against a 100 percent reference');
+  var max = Math.max(1.2, d3.max(rows, function (r) { return Math.max(+r.monthly_sell_through, +r.cum_sell_through); }));
+  var y = d3.scaleLinear().domain([0, max * 1.05]).nice(); var ticks = y.ticks(5); var f = function (v) { return FZ.pct(v, 0); };
+  var m = { t: 16, r: 8, b: 26, l: FZ.textW(svg, ticks.map(f)) + 10 };
+  y.range([H - m.b, m.t]);
+  var x = d3.scaleBand().domain(rows.map(function (r) { return r.month; })).range([m.l, W - m.r]).padding(0.3);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickFormat(f).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', function (r) { return x(r.month); }).attr('width', x.bandwidth())
+    .attr('y', function (r) { return y(+r.monthly_sell_through); }).attr('height', function (r) { return y(0) - y(+r.monthly_sell_through); }).attr('rx', 2)
+    .style('fill', function (r) { return +r.monthly_sell_through >= 1 ? FZ.color('ok') : FZ.color('muted'); });
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  svg.append('text').attr('x', W - m.r).attr('y', y(1) - 4).attr('text-anchor', 'end').text('100%');
+  svg.append('path').datum(rows).attr('d', d3.line().x(function (r) { return x(r.month) + x.bandwidth() / 2; }).y(function (r) { return y(+r.cum_sell_through); }))
+    .style('fill', 'none').style('stroke', FZ.color('pos')).style('stroke-width', 2.5);
+  var lr = rows[rows.length - 1];
+  svg.append('text').attr('class', 'fz-vl').attr('x', x(lr.month) + x.bandwidth() / 2).attr('y', y(+lr.cum_sell_through) + 16).attr('text-anchor', 'end').text(FZ.pct(+lr.cum_sell_through, 1));
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', function (r) { return x(r.month) - x.step() * x.paddingInner() / 2; }).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev, r) {
+      tp.show(r.month, [['Monthly sell-through', FZ.pct(+r.monthly_sell_through, 0)], ['Cumulative', FZ.pct(+r.cum_sell_through, 1), FZ.color('pos')],
+        ['In the door', FZ.money(+r.indoor_2026)], ['POS', FZ.money(+r.pos_2026)], ['Cumulative gap', FZ.money(+r.cum_gap)]], ev);
+    }).on('pointerleave', function () { tp.hide(); });
+});
+
+/* POS vs in: branch scatter */
+window.FZflag = function (f) {
+  if (f === 'Balanced') return 'c0';
+  if (f === 'Drawing down') return 'c1';
+  if (f === 'Pipeline fill') return 'c3';
+  if (f === 'Bought, no POS') return 'bad';
+  return 'muted';
+};
+dash.draw('scatter', function (el) {
+  var rows = FZ.gate(el, 'branches'); if (!rows) return;
+  rows = rows.filter(function (b) { return (+b.indoor_ytd || 0) > 0 || (+b.pos_ytd || 0) > 0; });
+  var W = el.clientWidth, H = Math.min(380, Math.max(300, W * 0.8));
+  var svg = FZ.svgFor(el, H, 'Scatter of branches: 2026 in-the-door sales against POS, with a diagonal where they match');
+  var max = d3.max(rows, function (b) { return Math.max(+b.indoor_ytd, +b.pos_ytd); }) || 1;
+  var s = d3.scaleSqrt().domain([0, max]).nice(); var ticks = [0, 1000, 5000, 10000, 20000, 40000].filter(function (t) { return t <= s.domain()[1]; });
+  var m = { t: 10, r: 14, b: 36, l: FZ.textW(svg, ticks.map(FZ.money)) + 22 };
+  var x = s.copy().range([m.l, W - m.r]), y = s.copy().range([H - m.b, m.t]);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickFormat(FZ.money).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickValues(ticks).tickFormat(FZ.money).tickSize(-(H - m.t - m.b)));
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').text('In the door, YTD');
+  svg.append('text').attr('transform', 'translate(10,' + ((m.t + H - m.b) / 2) + ') rotate(-90)').attr('text-anchor', 'middle').text('POS, YTD');
+  var top = s.domain()[1];
+  svg.append('line').attr('x1', x(0)).attr('y1', y(0)).attr('x2', x(top)).attr('y2', y(top)).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+  var tp = FZ.tip(el);
+  var sel = FZ.state.branch;
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('class', 'fz-dot')
+    .attr('cx', function (b) { return x(+b.indoor_ytd); }).attr('cy', function (b) { return y(+b.pos_ytd); })
+    .attr('r', function (b) { return b.code === sel ? 7 : 5; })
+    .style('fill', function (b) { return FZ.color(FZflag(b.flag)); }).style('fill-opacity', 0.85)
+    .style('stroke', function (b) { return b.code === sel ? 'var(--color-fg)' : 'var(--color-bg)'; }).style('stroke-width', function (b) { return b.code === sel ? 2 : 1; })
+    .on('pointermove', function (ev, b) {
+      tp.show(b.branch, [['In the door', FZ.money(+b.indoor_ytd), FZ.color('in26')], ['POS', FZ.money(+b.pos_ytd), FZ.color('pos')],
+        ['Sell-through', b.sell_through == null ? '—' : FZ.pct(+b.sell_through, 0)], ['Flag', b.flag || ''], ['Status', b.status]], ev);
+    }).on('pointerleave', function () { tp.hide(); })
+    .on('click', function (ev, b) { FZ.state.branch = b.code; dash.draw('branch_pick'); dash.draw('drill'); dash.draw('drill_sum'); dash.draw('scatter'); });
+  var lab = rows.slice().sort(function (a, b) { return (b.indoor_ytd + b.pos_ytd) - (a.indoor_ytd + a.pos_ytd); }).slice(0, 6);
+  svg.append('g').selectAll('text').data(lab).join('text').attr('class', 'fz-vl')
+    .attr('x', function (b) { return x(+b.indoor_ytd) + 8; }).attr('y', function (b) { return y(+b.pos_ytd) + 4; }).text(function (b) { return b.code; });
+});
+
+/* POS vs in: branch picker and drill */
+window.FZbranchList = function () {
+  var d = dash.data('branches'); if (d.status !== 'ok') return [];
+  return d.data.filter(function (b) { return (+b.indoor_ytd || 0) > 0 || (+b.pos_ytd || 0) > 0; })
+    .sort(function (a, b) { return (b.indoor_ytd + b.pos_ytd) - (a.indoor_ytd + a.pos_ytd); });
+};
+window.FZcurrent = function () {
+  var list = FZbranchList(); if (!list.length) return null;
+  return list.find(function (b) { return b.code === FZ.state.branch; }) || list[0];
+};
+dash.draw('branch_pick', function (sel) {
+  var list = FZbranchList(), cur = FZcurrent();
+  sel.replaceChildren.apply(sel, list.map(function (b) { return new Option(b.branch, b.code); }));
+  if (cur) sel.value = cur.code;
+  sel.onchange = function () { FZ.state.branch = sel.value; dash.draw('drill'); dash.draw('drill_sum'); dash.draw('scatter'); };
+});
+dash.draw('drill', function (el) {
+  var all = FZ.gate(el, 'branches'); if (!all) return;
+  var b = FZcurrent(); if (!b) return;
+  var mons = dash.data('monthly').status === 'ok' ? dash.data('monthly').data.map(function (r) { return r.month; }) : FZ.MK.slice(0, 11).map(function (k) { return k[0].toUpperCase() + k.slice(1); });
+  var pts = mons.map(function (mo) { var k = mo.toLowerCase(); return { m: mo, i: +b['in_' + k] || 0, p: +b['pos_' + k] || 0 }; });
+  var H = 260, W = el.clientWidth;
+  var svg = FZ.svgFor(el, H, 'Monthly in-the-door sales and POS for ' + b.branch);
+  var mx = d3.max(pts, function (d) { return Math.max(d.i, d.p); }) || 1, mn = Math.min(0, d3.min(pts, function (d) { return Math.min(d.i, d.p); }));
+  var y = d3.scaleLinear().domain([mn, mx * 1.08]).nice(); var ticks = y.ticks(5);
+  var m = { t: 10, r: 8, b: 26, l: FZ.textW(svg, ticks.map(FZ.money)) + 10 };
+  y.range([H - m.b, m.t]);
+  var x = d3.scaleBand().domain(mons).range([m.l, W - m.r]).padding(0.2);
+  var xi = d3.scaleBand().domain(['i', 'p']).range([0, x.bandwidth()]).padding(0.08);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickValues(ticks).tickFormat(FZ.money).tickSize(-(W - m.l - m.r)));
+  svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickSize(0).tickPadding(8));
+  [['i', 'in26'], ['p', 'pos']].forEach(function (s) {
+    svg.append('g').selectAll('rect').data(pts).join('rect').attr('x', function (d) { return x(d.m) + xi(s[0]); }).attr('width', xi.bandwidth())
+      .attr('y', function (d) { return y(Math.max(0, d[s[0]])); }).attr('height', function (d) { return Math.abs(y(0) - y(d[s[0]])); }).attr('rx', 2)
+      .style('fill', FZ.color(s[1]));
+  });
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect').data(pts).join('rect').attr('x', function (d) { return x(d.m) - x.step() * x.paddingInner() / 2; }).attr('width', x.step())
+    .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev, d) { tp.show(d.m, [['In the door', FZ.money(d.i), FZ.color('in26')], ['POS', FZ.money(d.p), FZ.color('pos')]], ev); })
+    .on('pointerleave', function () { tp.hide(); });
+});
+dash.draw('drill_sum', function (el) {
+  var d = dash.data('branches'); var b = d.status === 'ok' ? FZcurrent() : null;
+  if (!b) { el.textContent = '—'; return; }
+  var w = 'code=' + encodeURIComponent(b.code);
+  function part(label, field, text) {
+    var s = document.createElement('span'); s.appendChild(document.createTextNode(label + ' '));
+    var v = document.createElement('b'); v.textContent = text; v.setAttribute('data-source', 'branches'); v.setAttribute('data-field', field); v.setAttribute('data-where', w);
+    s.appendChild(v); return s;
+  }
+  var bits = [part('In the door', 'indoor_ytd', FZ.money(+b.indoor_ytd)), part('POS', 'pos_ytd', FZ.money(+b.pos_ytd)),
+    part('Sell-through', 'sell_through', b.sell_through == null ? '—' : FZ.pct(+b.sell_through, 0)), part('2025 in the door', 'indoor_2025', FZ.money(+b.indoor_2025)),
+    part('Flag', 'flag', b.flag || '—'), part('Status', 'status', b.status)];
+  el.replaceChildren();
+  bits.forEach(function (x, i) { if (i) el.appendChild(document.createTextNode(' · ')); el.appendChild(x); });
+});
+
+/* POS vs in: top customers */
+dash.draw('cust', function (el) {
+  var rows = FZ.gate(el, 'customers'); if (!rows) return;
+  rows = rows.slice().sort(function (a, b) { return b.pos_ytd - a.pos_ytd; }).slice(0, 10);
+  var W = el.clientWidth, rowH = 32, m = { t: 4, r: 96, b: 4 };
+  var H = m.t + m.b + rows.length * rowH;
+  var svg = FZ.svgFor(el, H, 'Top 10 end customers by POS dollars');
+  var lab = function (r) { return r.ship_to + ' · ' + r.segment; };
+  m.l = Math.min(W * 0.5, FZ.textW(svg, rows.map(lab)) + 10);
+  var x = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return +r.pos_ytd; }) || 1]).range([m.l, W - m.r]);
+  var y = d3.scaleBand().domain(rows.map(function (r) { return r.customer_key; })).range([m.t, H - m.b]).padding(0.25);
+  svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).tickSize(0).tickPadding(6).tickFormat(function (k) { var r = rows.find(function (q) { return q.customer_key === k; }); return r ? lab(r) : k; }));
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', m.l).attr('y', function (r) { return y(r.customer_key); })
+    .attr('height', y.bandwidth()).attr('width', function (r) { return Math.max(1, x(+r.pos_ytd) - m.l); }).attr('rx', 2)
+    .style('fill', function (r, i) { return i < 5 ? FZ.color('pos') : FZ.color('muted'); });
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'fz-vl')
+    .attr('x', function (r) { return x(+r.pos_ytd) + 6; }).attr('y', function (r) { return y(r.customer_key) + y.bandwidth() / 2 + 4; })
+    .text(function (r) { return FZ.money(+r.pos_ytd) + '  ' + FZ.pct(+r.share, 0); });
+  var tp = FZ.tip(el);
+  svg.append('g').selectAll('rect.h').data(rows).join('rect').attr('class', 'h').attr('x', 0).attr('width', W).attr('y', function (r) { return y(r.customer_key); }).attr('height', y.bandwidth()).style('fill', 'transparent')
+    .on('pointermove', function (ev, r) {
+      tp.show(r.ship_to, [['Customer key', r.customer_key], ['Segment', r.segment], ['Tier', r.tier], ['POS YTD', FZ.money(+r.pos_ytd)], ['Share of POS', FZ.pct(+r.share, 1)], ['Months buying', String(r.months_active)], ['Stores', String(r.stores)]], ev);
+    }).on('pointerleave', function () { tp.hide(); });
+});
+
+/* Watchlist table */
+dash.draw('watchtable', function (tb) {
+  var d = dash.data('watchlist');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren.apply(tb, d.data.map(function (w) {
+    var tr = document.createElement('tr');
+    [[w.code], [w.branch.replace(/^\S+ - /, '')], [FZ.money(+w.indoor_2026), 'n'], [FZ.money(+w.pos_2026), 'n'], [FZ.money(+w.gap), 'n'], [w.flag || ''], [w.why || ''], [w.next_move || '']].forEach(function (c) {
+      var td = document.createElement('td'); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+/* Save each chart as a PNG */
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-save]'));
+  var dlP = (window.claude && claude.use) ? claude.use('downloads') : Promise.resolve(null);
+  dlP.then(function (dl) { btns.forEach(function (b) { b.hidden = !dl; }); }).catch(function () {});
+  var PROPS = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-opacity', 'fill-opacity', 'opacity', 'font-size', 'font-family', 'font-weight', 'display', 'visibility'];
+  function inline(src, dst) {
+    var cs = getComputedStyle(src), s = '';
+    PROPS.forEach(function (p) { var v = cs.getPropertyValue(p); if (v) s += p + ':' + v + ';'; });
+    dst.setAttribute('style', s);
+    for (var i = 0; i < src.children.length; i++) { if (dst.children[i]) inline(src.children[i], dst.children[i]); }
+  }
+  function loadImg(url) {
+    return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = url; });
+  }
+  function toPng(card) {
+    var svg = card.querySelector('.fz-chart svg');
+    if (!svg) return Promise.reject(new Error('no chart'));
+    var w = svg.width.baseVal.value, h = svg.height.baseVal.value, pad = 10;
+    var clone = svg.cloneNode(true);
+    inline(svg, clone);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + (w + 2 * pad) + ' ' + (h + 2 * pad));
+    clone.setAttribute('width', w + 2 * pad); clone.setAttribute('height', h + 2 * pad);
+    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+    var h3 = card.querySelector('h3'), title = h3 ? h3.textContent.trim() : 'Chart';
+    var sel = card.querySelector('select');
+    if (sel && sel.selectedIndex >= 0) title += ': ' + sel.options[sel.selectedIndex].text;
+    var legend = Array.prototype.slice.call(card.querySelectorAll('.fz-legend span')).map(function (s) {
+      var i = s.querySelector('i');
+      return { text: s.textContent.trim(), color: i ? getComputedStyle(i).backgroundColor : null, line: i ? i.classList.contains('fz-line') : false };
+    });
+    var thru = document.querySelector('[data-draw="thru"]');
+    var foot = 'Valutek x Fastenal' + (thru ? ', data through ' + thru.textContent.trim() : '');
+    var cs = getComputedStyle(card), bg = cs.backgroundColor, fg = cs.color;
+    var muted = getComputedStyle(card.querySelector('.fz-legend') || card).color;
+    var font = getComputedStyle(document.querySelector('.fz') || document.body).fontFamily;
+    return loadImg(url).then(function (img) {
+      var S = 2, M = 24, W = w + 2 * pad + 2 * M;
+      var c = document.createElement('canvas'), x = c.getContext('2d');
+      x.font = '12px ' + font;
+      var lines = [], cur = [], cw = 0;
+      legend.forEach(function (l) {
+        var lw = (l.color ? 20 : 0) + x.measureText(l.text).width + 18;
+        if (cw + lw > W - 2 * M && cur.length) { lines.push(cur); cur = []; cw = 0; }
+        cur.push(l); cw += lw;
+      });
+      if (cur.length) lines.push(cur);
+      var top = M + 22 + 8, lh = 18, imgY = top + lines.length * lh + 6;
+      var H = imgY + h + 2 * pad + 28;
+      c.width = W * S; c.height = H * S; x.scale(S, S);
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = fg; x.font = '600 16px ' + font; x.textBaseline = 'alphabetic';
+      x.fillText(title, M, M + 14, W - 2 * M);
+      x.font = '12px ' + font;
+      lines.forEach(function (ln, li) {
+        var lx = M, ly = top + li * lh;
+        ln.forEach(function (l) {
+          if (l.color) {
+            x.fillStyle = l.color;
+            if (l.line) x.fillRect(lx, ly - 5, 14, 3); else x.fillRect(lx, ly - 9, 10, 10);
+            lx += 20;
+          }
+          x.fillStyle = muted; x.fillText(l.text, lx, ly);
+          lx += x.measureText(l.text).width + 18;
+        });
+      });
+      x.drawImage(img, M, imgY, w + 2 * pad, h + 2 * pad);
+      x.fillStyle = muted; x.font = '11px ' + font;
+      x.fillText(foot, M, H - 12);
+      return new Promise(function (res, rej) { c.toBlob(function (b) { if (b) res({ blob: b, title: title }); else rej(new Error('no image')); }, 'image/png'); });
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = b.closest('.fz-card'); if (!card) return;
+      b.disabled = true;
+      Promise.all([dlP, toPng(card)]).then(function (r) {
+        var dl = r[0], out = r[1]; if (!dl) return null;
+        var name = 'Fastenal ' + out.title.replace(/[^A-Za-z0-9 ._-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120) + '.png';
+        return dl.save({ filename: name, data: out.blob });
+      }).catch(function () {}).then(function () { b.disabled = false; });
+    });
+  });
+})();
+
+</script>
+<script>FZ_RUNALL();</script>
+
+</div>
+</body>
+</html>
