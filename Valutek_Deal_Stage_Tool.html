@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Pulse Check</title>
+<meta name="claude:search" content="An interactive self-assessment and coaching tool for cleanroom sales professionals. The seller taps the stages of a five-stage buying journey to learn what each looks like, taps what the customer is saying to see what it means, checks whether the buyer is convinced but stuck, and rates account habits with light bulb tips. It builds an action plan with questions to ask and links to cleanroom insight articles. Blue, green and orange stage tracker, similar to a sales coaching scorecard or deal review checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--panel:light-dark(#f1f5fb,#142038);--ink:light-dark(#14213d,#e8eef8);--mute:light-dark(#51607a,#a5b3c9);--line:light-dark(#d5deec,#26385a);--blue:light-dark(#1f4e9a,#6f9cec);--blueBg:#1f4e9a;--green:light-dark(#23804f,#4cc584);--orange:light-dark(#c4630b,#f5a04a);--orangeSoft:light-dark(#fff1e3,#3a2612);--greenSoft:light-dark(#e6f5ec,#12301f);--blueSoft:light-dark(#e4ecfa,#18294a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+a{color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blueBg);color:#fff;padding:28px 0 24px}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.05}
+header p{margin:10px 0 0;max-width:62ch;color:#dce6f7;font-size:17px}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 14px repeat(2,minmax(0,1fr));gap:6px;margin-top:22px}
+.st{background:#1f4e9a;border:1.5px solid #f5a04a;color:#fff;border-radius:10px;padding:10px 10px 12px;text-align:start;min-height:44px;transition:background .2s}
+.st:hover{background:#2a5cad}
+.st em{font-style:normal;color:#f5a04a}
+.st b{display:block;font-size:13px;color:#b9cbec;font-weight:600}
+.st span{display:block;font-weight:800;font-size:15px;line-height:1.2}
+.st[aria-expanded=true]{background:#cfe0fa;color:#1f4e9a}.st[aria-expanded=true] b,.st[aria-expanded=true] em{color:#1f4e9a}
+.sw{background:repeating-linear-gradient(180deg,#f5a04a 0 8px,transparent 8px 14px);border-radius:3px;width:4px;justify-self:center}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#dce6f7;font-weight:600}
+.swb{background:transparent;border:2px dashed #f5a04a;color:#fff;border-radius:22px;padding:6px 14px;min-height:40px;font-size:14px;font-weight:800}
+.swb[aria-expanded=true]{background:#cfe0fa;color:#1f4e9a;border-style:solid}
+.tip{font-size:14px;color:#b9cbec;margin-top:6px}
+.learn{margin-top:14px;background:#fff;color:#14213d;border-radius:12px;padding:16px 18px;border-left:6px solid #f5a04a}
+.learn[hidden]{display:none}
+.learn h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.learn dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.learn dt{font-weight:800;color:#1f4e9a}
+.learn dd{margin:0}
+@media(max-width:620px){.st span{font-size:13px}.st{padding:8px 6px}.st b{font-size:12px}.learn dl{grid-template-columns:minmax(0,1fr)}.learn dd{margin-bottom:6px}}
+</style>
+<header>
+ <div class="wrap">
+  <h1>Where is this deal, really?</h1>
+  <p>Tap what your customer is saying, rate your account habits, and leave with a plan: the next moves, the questions to ask and an insight to share.</p>
+  <div class="track" id="track" aria-label="Deal stages. Tap a stage to learn what it looks like."></div>
+  <div class="lbl"><span>Challenger: make the status quo expensive</span><button class="swb" id="swBtn" aria-expanded="false">What's the Switch Line?</button><span>JOLT: make yes safe</span></div>
+  <div class="tip">Tap any stage to see what it looks like and what your job is.</div>
+  <div class="learn" id="learn" hidden></div>
+ </div>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding-top:26px;padding-bottom:40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:14px;padding:20px;margin-bottom:20px}
+.card h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.deal{grid-template-columns:minmax(0,1fr)}}
+label.f{font-size:14px;font-weight:600;color:var(--mute)}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:4px}
+.sample{font-size:13px;color:var(--orange);font-weight:600;margin:10px 0 0}
+.grp{margin-top:18px}
+.grp h3{font-size:15px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.grp h3 small{font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;padding:9px 14px;min-height:44px;text-align:start;font-size:15px;line-height:1.3}
+.chip[aria-pressed=true]{border:2px solid var(--orange)}
+.chip[aria-pressed=true]::before{content:"\2713  ";color:var(--orange);font-weight:800}
+.chip.f{background:var(--blueSoft);border-color:var(--blue)}
+.fb{margin-top:10px;background:var(--blueSoft);border-radius:10px;padding:10px 12px;font-size:15px}
+.fb:empty{display:none}
+.fb strong{color:var(--blue)}
+.swq{display:grid;gap:10px;margin-top:6px}
+.tog{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;min-height:44px;text-align:start;color:var(--ink)}
+.tog i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid var(--line);margin-top:1px}
+.tog[aria-pressed=true]{border-color:var(--orange);background:var(--orangeSoft)}
+.tog[aria-pressed=true] i{background:var(--orange);border-color:var(--orange)}
+.tog strong{display:block}.tog small{color:var(--mute);font-size:14px}
+.read{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--bg);border:2px solid var(--line)}
+.read b{display:block;font-size:17px}
+.read.go{border-color:var(--green)}.read.go b{color:var(--green)}
+.read.sq{border-color:var(--blue)}.read.sq b{color:var(--blue)}
+.read.fe{border-color:var(--orange)}.read.fe b{color:var(--orange)}
+.rate{padding:14px 0;border-top:1px solid var(--line)}
+.rate:first-of-type{border-top:0}
+.rq{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.rq p{margin:0;font-weight:600}
+.bulb{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:var(--orange)}
+.bulb[aria-expanded=true]{background:var(--blueSoft);border-color:var(--blue)}
+.bulb svg{width:22px;height:22px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;min-height:44px;font-size:14px;line-height:1.25}
+.seg button[aria-pressed=true]{color:#fff;border-color:transparent}
+.seg button[data-v="1"][aria-pressed=true]{background:#c4630b}
+.seg button[data-v="2"][aria-pressed=true]{background:#1f4e9a}
+.seg button[data-v="3"][aria-pressed=true]{background:#23804f}
+.coach{font-size:14px;margin:8px 0 0;color:var(--mute)}
+.coach:empty{display:none}
+.help{margin-top:10px;background:var(--orangeSoft);border-radius:12px;padding:12px 14px;font-size:15px}
+.help[hidden]{display:none}
+.help p{margin:0 0 8px}
+.help .ex{border-left:4px solid var(--orange);padding-left:10px;font-style:italic}
+.help ul{margin:0;padding-inline-start:20px}
+</style>
+<main class="wrap">
+ <section>
+  <div class="card">
+   <h2>1. The customer</h2>
+   <div class="deal">
+    <div><label class="f" for="dn">Customer</label><input type="text" id="dn" placeholder="e.g. Plant name and site"></div>
+    <div><label class="f" for="ds">Champion</label><input type="text" id="ds" placeholder="e.g. QA manager"></div>
+   </div>
+   <p class="sample" id="sampleNote">Sample customer loaded so you can see a finished plan. Tap Start fresh to assess your own.</p>
+  </div>
+
+  <div class="card">
+   <h2>2. What is the customer saying?</h2>
+   <p class="hint">Tap every line you've heard in the last few weeks. Each tap tells you what the words really mean. The furthest-along signal sets the stage.</p>
+   <div id="signals"></div>
+  </div>
+
+  <div class="card">
+   <h2>3. Convinced, but stuck?</h2>
+   <p class="hint">Deals stall for two different reasons. Either the customer isn't convinced yet, or they are convinced but worried about getting it wrong. These two checks tell you which, and that decides whether you keep teaching or start removing risk. Sales teams call this the Switch Line.</p>
+   <div class="swq">
+    <button class="tog" id="buyin" aria-pressed="false"><i></i><span><strong>They agree the problem is real and we're the best fit</strong><small>They've said it out loud, not just nodded</small></span></button>
+    <button class="tog" id="stall" aria-pressed="false"><i></i><span><strong>Momentum is slowing</strong><small>Meetings slip, new people appear, or they ask for proof they didn't need a week ago</small></span></button>
+   </div>
+   <div class="read" id="readout" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+   <h2>4. Your account habits</h2>
+   <p class="hint">Be honest. Tap the light bulb for what good looks like and where to get more. Your two lowest scores become your priority moves.</p>
+   <div id="habits"></div>
+  </div>
+ </section>
+
+ <style>
+ .plan{position:sticky;top:16px;align-self:start}
+ @media(max-width:900px){.plan{position:static}}
+ .verdict{background:var(--blueBg);color:#fff;border-radius:14px;padding:20px}
+ .verdict.j{background:#e0801f;color:#1e1000}
+ .verdict small{font-weight:600;font-size:14px;opacity:.9}
+ .verdict h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin:4px 0 6px}
+ .verdict p{margin:0;font-size:16px}
+ .warn{margin-top:12px;background:rgba(255,255,255,.2);border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+ .health{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:16px 0}
+ .health .big{font-size:44px;font-weight:800;line-height:1}
+ .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+ .bar div{height:100%;border-radius:6px;transition:width .3s}
+ .health small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+ .blk{border-top:1px solid var(--line);padding:16px 0}
+ .blk h3{font-size:18px;font-weight:800;margin-bottom:10px}
+ .blk ol{margin:0;padding-inline-start:22px}
+ .blk li{margin-bottom:8px}
+ .q li{font-style:italic}
+ .moves{display:grid;gap:10px}
+ .mv{background:var(--greenSoft);border-radius:12px;padding:12px 14px}
+ .mv strong{color:var(--green);display:block}
+ .mv span{font-size:15px}
+ .share{display:grid;gap:8px}
+ .share a{display:block;background:var(--blueSoft);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:400}
+ .share a b{color:var(--blue);display:block}
+ .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+ .btn{border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:800;background:var(--blue);color:#fff}
+ .btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+ #msg{font-size:14px;color:var(--green);font-weight:600;align-self:center}
+ </style>
+ <aside class="plan" id="plan" aria-live="polite">
+  <div class="verdict" id="verdict"></div>
+  <div class="health">
+   <div class="big" id="hScore"></div>
+   <div><div class="bar"><div id="hBar"></div></div><small id="hLabel"></small></div>
+  </div>
+  <div class="blk"><h3>Your next three moves</h3><ol id="actions"></ol></div>
+  <div class="blk q"><h3>Questions to ask</h3><ol id="questions"></ol></div>
+  <div class="blk"><h3>Bring this to the customer</h3><div class="share" id="share"></div></div>
+  <div class="blk"><h3>Keep the journey alive</h3><div class="moves" id="moves"></div></div>
+  <div class="blk">
+   <h3>My one move this week</h3>
+   <input type="text" id="commit" placeholder="Who, what, by when">
+   <div class="act">
+    <button class="btn" id="copy">Copy my plan</button>
+    <button class="btn alt" id="reset">Start fresh</button>
+    <span id="msg"></span>
+   </div>
+  </div>
+ </aside>
+</main>
+
+<style>
+.lib{background:var(--blueBg);color:#fff;padding:32px 0 40px}
+.lib h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.lib>div>p{color:#dce6f7;max-width:62ch;margin:8px 0 20px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{background:rgba(255,255,255,.1);border-radius:12px;padding:16px}
+.col h3{font-size:16px;font-weight:800;color:#f5a04a;margin-bottom:10px}
+.col a{display:block;color:#fff;text-decoration:none;padding:8px 0;border-top:1px solid rgba(255,255,255,.15);font-weight:600}
+.col a:first-of-type{border-top:0}
+.col a small{display:block;font-weight:400;color:#b9cbec;font-size:14px}
+.col a:hover{color:#f5a04a}
+.subs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sub{display:inline-flex;align-items:center;min-height:40px;background:#f5a04a;color:#2a1600;border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:800;font-size:14px}
+.sub:hover{background:#fff;color:#1f4e9a}
+</style>
+<section class="lib" id="library">
+ <div class="wrap">
+  <h2>Valutek Insights Library</h2>
+  <p>Ready-made insights to bring to your customer. Pick one, read it in five minutes, and share the one point that fits their operation.</p>
+  <div class="cols" id="libCols"></div>
+  <div class="subs"><a class="sub" href="https://www.valutek.com/catalog" target="_blank" rel="noopener">Valutek Catalog</a><a class="sub" href="https://www.youtube.com/channel/UCJkCsJOTxp_YSXc3s_SgWwg" target="_blank" rel="noopener">Valutek YouTube</a><a class="sub" href="https://www.valutek.com/product-documents" target="_blank" rel="noopener">Document Library</a></div>
+ </div>
+</section>
+
+<script>
+{
+const L={
+ blog:["Valutek blog","All educational articles","https://www.valutek.com/blog"],
+ cases:["Case Study Series","Peer proof for nervous buyers","https://www.valutek.com/case-studies"],
+ papers:["Technical Paper Series","Data for QA and engineering","https://www.valutek.com/technical-papers"],
+ docs:["Product Document Library","Spec sheets and certifications","https://www.valutek.com/product-documents"],
+ kb:["Knowledge Base","Quick answers to common questions","https://help.valutek.com/knowledge"],
+ life:["Life Sciences","Medical device, pharma, biotech","https://www.valutek.com/industries/life-sciences"],
+ adv:["Advanced Materials","Semiconductor, aerospace, advanced manufacturing","https://www.valutek.com/industries/advanced-materials"],
+ res:["Research","Universities and labs","https://www.valutek.com/industries/research"],
+ gloves:["Hidden threats in cleanroom gloves","Why a cheap glove can cost yield","https://www.valutek.com/blog/contaminants-hidden-in-cleanroom-gloves-put-yields-at-risk"],
+ donning:["Review your donning procedures","Operators cause most contamination","https://www.valutek.com/blog/review-your-cleanroom-donning-procedures"],
+ endo:["Controlling endotoxins","For life science and medical device","https://www.valutek.com/blog/endotoxin-control-strategies-life-science"],
+ pack:["Contaminants in packaging","How packaging puts yield at risk","https://www.valutek.com/blog/contaminants-in-packaging"],
+ wipers:["Pre-saturated wipers","Less variation, more repeatable cleaning","https://www.valutek.com/blog/pre-saturated-wipers-more-than-a-consumable"],
+ apparel:["Cleanroom apparel fundamentals","Selecting the right garments","https://www.valutek.com/blog/cleanroom-apparel-selection-fundamentals-1"],
+ contact:["Contact Valutek","Get technical support","https://www.valutek.com/contact-us"]
+};
+const LIB=[["Featured insights",["gloves","donning","wipers"]],["Learn more",["blog","cases","papers"]],["By industry",["life","adv","res"]],["Support the sale",["docs","kb","contact"]]];
+
+const STAGES=[
+ {n:1,name:"Prospecting",play:"Challenger: Teach",j:false,
+  looks:"The customer is comfortable with how things are. They aren't looking to change and may not take your call.",
+  job:"Teach them something about their own operation they didn't know. Lead with insight, not product.",
+  goal:"Create constructive tension. Show a cost they haven't calculated before you mention product.",
+  sig:[["We're happy with our current supplier","Comfort, not loyalty. They haven't seen a reason to look. Lead with a cost they haven't calculated."],
+   ["We're not looking to change right now","Change feels like work with no payoff. Show what staying put costs over the next 12 months."],
+   ["Price is really all that matters to us","They're judging on what they can see. Shift the talk to the hidden cost of one contamination event."]],
+  act:["Open with a contamination cost insight (deviations, yield loss, rework), not a spec sheet","Map their touchpoints from gowning to the line and spot where risk hides","Ask for a 20 minute site walk, in person or virtual"],
+  q:["When was your last contamination-related deviation, and what did the investigation cost?","Which touchpoints worry your QA team most?","If nothing changed for 12 months, what would that cost you?"],
+  share:["donning","gloves"]},
+ {n:2,name:"Discovery",play:"Challenger: Tailor",j:false,
+  looks:"They see the problem and start asking questions. New people may join the conversation.",
+  job:"Put a number on the problem for each person who cares about it, in their own terms.",
+  goal:"Quantify the cost of doing nothing, in each stakeholder's own metrics.",
+  sig:[["We hadn't looked at it that way","Your insight landed. Now put a number on it for each person involved."],
+   ["How are other sites handling this?","They want proof that changing is normal. Share a peer example or case study."],
+   ["Let me pull in QA or production","A great sign. More roles means a stronger account. Prepare a different case for each person."]],
+  act:["Build the cost of inaction by role: QA = compliance risk, production = downtime, procurement = total cost","Get QA and production into the next conversation","Learn the change-control steps and who signs off, now, not at the end"],
+  q:["Who signs off on a consumables change, and what does change control require?","What metric is each of you measured on this year?","What happens if this problem is still here next year?"],
+  share:["cases","endo"]},
+ {n:3,name:"Scoping",play:"Challenger: Take Control",j:false,
+  looks:"They're comparing options, asking for quotes and spec sheets. Price starts to dominate.",
+  job:"Shape what 'best' means before it turns into a price fight.",
+  goal:"Set the buying criteria before it turns into a price shootout.",
+  sig:[["Send us spec sheets and pricing","They're moving to compare. Before you send, agree on what problem the quote must solve."],
+   ["We're comparing three options","Risk of a price shootout. Shape the criteria toward data, consistency and supply."],
+   ["Can you match the incumbent's price?","They're anchored on unit price. Reframe to total cost, including one contamination event."]],
+  act:["Anchor the criteria on test data, lot consistency and supply continuity","Hold the quote until you agree on the problem it solves","Show a clean switch path with a cross reference and qualification plan"],
+  q:["Beyond price, what would make the wrong choice painful six months from now?","What data does QA need to approve a switch?","How will you weigh supply continuity against unit price?"],
+  share:["papers","docs"]},
+ {n:4,name:"Late evaluation",play:"JOLT: Judge and Offer",j:true,
+  looks:"They like you and want to buy, but they're worried about choosing wrong. Too many options make it worse.",
+  job:"Find out what they're worried about, then recommend one clear starting point.",
+  goal:"Diagnose the fear and recommend one path. Stop showing menus.",
+  sig:[["We like it, let me think it over","A classic Switch Line signal. They're convinced but uneasy. Find out what's behind the pause."],
+   ["Can you send one more case study?","Usually worry, not curiosity. More proof rarely helps. Ask what they're concerned about."],
+   ["Should we start big or start small?","Too many choices. Recommend one starting point and say what they can skip."],
+   ["Let's run one more internal review","Someone inside is nervous. Find out who, and what they need to feel safe."]],
+  act:["Name the fear: requalification work, supply risk, or personal career risk","Recommend one starter set of SKUs for one area or line","Say clearly what they don't need yet"],
+  q:["When teams pause here it's usually requalification work or supply risk. Which is top of mind for you?","What would your QA lead need to see to feel comfortable?","If we started in one area, which would be the lowest risk?"],
+  share:["cases","kb"]},
+ {n:5,name:"Consensus",play:"JOLT: Limit and De-risk",j:true,
+  looks:"Several people must say yes. Each one is asking 'what if this goes wrong for me?'",
+  job:"Cap the research and offer safety nets so your champion can say yes without risking their career.",
+  goal:"Cap the research and put up safety nets so your champion can say yes.",
+  sig:[["What if rollout disrupts the line?","Personal risk is talking. Offer a phased start or a single-area trial."],
+   ["What if we don't hit the savings?","They need a safety net. Consider a performance guarantee or milestone check."],
+   ["Legal and QA are still reviewing","Don't add more data. Give your champion a short summary and a clear path to yes."]],
+  act:["Agree on three proof points and verify them together, then stop the data hunt","Offer a safety net: single-area trial, qualification support or a performance guarantee","Arm your champion with a one-page summary they can present internally"],
+  q:["Which three proof points would settle this for your team?","What safety net would let you say yes this month?","What does your champion need to take into the room?"],
+  share:["docs","kb"]}
+];
+const SWITCH={name:"The Switch Line",looks:"The customer believes you, but momentum slows. Meetings slip and new questions appear.",job:"Stop pitching upside. More features, urgency or discounts now make the worry worse. Start removing risk."};
+
+const HABITS=[
+ {k:"ins",t:"When did I last bring this customer an insight they didn't ask for?",o:["60+ days","30 to 60 days","Under 30 days"],
+  c:["Overdue. One insight this week is the best way to stay relevant.","Good. Tighten the gap to monthly.","Strong. You're their window to the outside world."],
+  def:"An insight is a fact about their own operation they didn't know, plus why it matters to them. It's not a product announcement.",
+  ex:"\"Industry studies show operators cause about 70% of cleanroom contamination. When did your team last review its donning procedure?\"",
+  more:["donning","gloves","blog"],
+  mv:"Be the window, not the vendor",d:"Send one unprompted insight this week: a contamination case, a benchmark or a procedure check. No \"just checking in.\""},
+ {k:"thr",t:"How many roles am I talking to? (QA, production, procurement, EH&S)",o:["One","Two","Three or more"],
+  c:["Fragile. One job change and the account is exposed.","Better. Add the role you're missing most.","Well protected. Switching costs are on your side."],
+  def:"Multi-threading means more than one person at the customer knows and trusts you. Each role cares about something different.",
+  ex:"Ask your contact: \"Who in QA would want to see the test data before anything changes?\"",
+  more:["life","adv","cases"],
+  mv:"Add a thread",d:"Bring one new role into the account this month. If you only know procurement, you'll end up in a price bid."},
+ {k:"cad",t:"Is this customer on my daily 15 minute business development list?",o:["Not really","Sometimes","Every week"],
+  c:["This account is waiting for the phone to ring. Give it a slot.","Make it a habit, not a hope.","Consistent. That's what top sellers do."],
+  def:"Top sellers don't work more hours. They spend 15 to 20 minutes every day on outreach, so customer work never crowds it out.",
+  ex:"Monday: send an insight. Tuesday: follow up on a quote. Wednesday: check in on an order. Thursday: meet a new contact. Friday: plan next week.",
+  more:["blog"],
+  mv:"Put it on the daily 15",d:"Block 15 minutes a day for outreach and follow-up, and give this customer a slot this week."},
+ {k:"dis",t:"Is my distributor partner aligned on the next step?",o:["No","Loosely","Yes, shared plan"],
+  c:["Risk of working around the partner. Align first.","Agree one shared next step.","Strong partnership. Keep sharing wins."],
+  def:"The distributor rep owns the day-to-day relationship. Win together: same story, same next step.",
+  ex:"\"Here's what I'm seeing at this customer. Can we do a 15 minute joint call next week?\"",
+  more:["docs","kb"],
+  mv:"Align with the distributor",d:"Agree one shared next step with the distributor rep and book a joint call. Work with them, never around them."},
+ {k:"prep",t:"Did I research their business and news before my last call?",o:["No","A quick look","Yes, with a hook"],
+  c:["Five minutes of prep changes the first minute of the call.","Turn your research into one opening hook.","Prepared. Make it a habit for every call."],
+  def:"Five minutes of prep shows you care about their world. AI makes it fast.",
+  ex:"Ask an AI assistant: \"Summarize what this company makes, who it sells to and any recent news. Give me one question to open a call.\"",
+  more:["life","adv"],
+  mv:"Prep in five minutes with AI",d:"Use AI to scan their website and recent news, then write one opening line about their world, not your products."}
+];
+const SAMPLE={dn:"Sample: medical device plant, gloves and wipers",ds:"QA manager",sig:["Send us spec sheets and pricing","We're comparing three options","We like it, let me think it over"],buyin:true,stall:true,h:{ins:1,thr:1,cad:2,dis:3,prep:2},commit:""};
+const KEY="dealPulse1";
+let S,F=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.h||!Array.isArray(S.sig))S=JSON.parse(JSON.stringify(SAMPLE));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const link=k=>`<a href="${L[k][2]}" target="_blank" rel="noopener"><b>${L[k][0]}</b>${L[k][1]}</a>`;
+const bulbSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+
+$("libCols").innerHTML=LIB.map(([h,ks])=>`<div class="col"><h3>${h}</h3>${ks.map(k=>`<a href="${L[k][2]}" target="_blank" rel="noopener">${L[k][0]}<small>${L[k][1]}</small></a>`).join("")}</div>`).join("");
+$("signals").innerHTML=STAGES.map((s,i)=>`<div class="grp"><h3>${s.n}. ${s.name} <small>· ${s.play}</small></h3><div class="chips">${s.sig.map(g=>`<button class="chip" data-g="${i}" data-s="${esc(g[0])}" aria-pressed="false">"${esc(g[0])}"</button>`).join("")}</div><div class="fb" id="fb${i}"></div></div>`).join("");
+$("habits").innerHTML=HABITS.map(h=>`<div class="rate"><div class="rq"><p>${h.t}</p><button class="bulb" data-b="${h.k}" aria-expanded="false" aria-label="What good looks like">${bulbSvg}</button></div><div class="seg" data-k="${h.k}">${h.o.map((o,i)=>`<button data-v="${i+1}" aria-pressed="false">${o}</button>`).join("")}</div><p class="coach" id="co-${h.k}"></p><div class="help" id="hp-${h.k}" hidden><p><strong>What good looks like.</strong> ${h.def}</p><p class="ex">${esc(h.ex)}</p><p><strong>Get more:</strong></p><ul>${h.more.map(k=>`<li><a href="${L[k][2]}" target="_blank" rel="noopener">${L[k][0]}</a></li>`).join("")}</ul></div></div>`).join("");
+
+function stageOf(){let st=0;STAGES.forEach(s=>s.sig.forEach(g=>{if(S.sig.includes(g[0]))st=Math.max(st,s.n)}));return st}
+function learnHtml(x){return `<h3>${x.n?`Stage ${x.n}: ${x.name}`:x.name}${x.play?` · ${x.play}`:""}</h3><dl><dt>What it looks like</dt><dd>${x.looks}</dd><dt>Your job</dt><dd>${x.job}</dd></dl>`}
+
+function render(){
+ $("dn").value=S.dn||"";$("ds").value=S.ds||"";$("commit").value=S.commit||"";
+ $("sampleNote").style.display=S.dn===SAMPLE.dn?"block":"none";
+ document.querySelectorAll(".chip").forEach(b=>{b.setAttribute("aria-pressed",S.sig.includes(b.dataset.s));b.classList.toggle("f",!!F&&F.t==="sig"&&F.g===b.dataset.s)});
+ $("buyin").setAttribute("aria-pressed",!!S.buyin);$("stall").setAttribute("aria-pressed",!!S.stall);
+ document.querySelectorAll(".seg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S.h[g.dataset.k]==b.dataset.v)));
+ STAGES.forEach((s,i)=>{const on=F&&F.t==="sig"&&F.i===i;$("fb"+i).innerHTML=on?`<strong>What this tells you:</strong> ${s.sig.find(x=>x[0]===F.g)[1]}`:""});
+ HABITS.forEach(h=>{const v=S.h[h.k];$("co-"+h.k).textContent=v?h.c[v-1]:"";const ho=!!F&&F.t==="help"&&F.k===h.k;$("hp-"+h.k).hidden=!ho;document.querySelector(`[data-b="${h.k}"]`).setAttribute("aria-expanded",ho)});
+
+ const raw=stageOf(),crossed=S.buyin&&S.stall;
+ let st=raw;if(crossed&&st<4)st=4;
+ const ahead=raw>=4&&!S.buyin;
+ const s=STAGES[(st||1)-1];
+
+ $("track").innerHTML=STAGES.map((x,i)=>(i===3?'<div class="sw" aria-hidden="true"></div>':'')+`<button class="st" data-st="${i}" aria-expanded="${!!F&&F.t==="st"&&F.i===i}"><b>Stage ${x.n}${x.n===st?"<em> · you</em>":""}</b><span>${x.name}</span></button>`).join("");
+ $("swBtn").setAttribute("aria-expanded",!!F&&F.t==="sw");
+ const ln=$("learn");
+ if(F&&F.t==="st"){ln.hidden=false;ln.innerHTML=learnHtml(STAGES[F.i])}else if(F&&F.t==="sw"){ln.hidden=false;ln.innerHTML=learnHtml(SWITCH)}else ln.hidden=true;
+
+ const r=$("readout");
+ if(S.buyin&&S.stall){r.className="read fe";r.innerHTML="<b>Convinced, but stuck: switch to de-risking</b>They believe you and they're nervous. Stop pitching. Find the worry, recommend one path and offer a safety net.";}
+ else if(S.stall){r.className="read sq";r.innerHTML="<b>Not convinced yet: keep teaching</b>This stall is comfort with how things are, not fear. Sharpen the insight and raise the cost of doing nothing.";}
+ else if(S.buyin){r.className="read go";r.innerHTML="<b>Convinced and moving: keep the pace</b>Momentum is on your side. Confirm the next step and the date before you leave the call.";}
+ else{r.className="read";r.innerHTML="<b>Tap the checks that are true</b>Your reading of the stall shows up here.";}
+
+ const v=$("verdict");v.className="verdict"+(s.j&&st?" j":"");
+ const who=S.dn?esc(S.dn):"This customer";
+ if(!st){v.innerHTML=`<small>${who}</small><h2>Start with what they're saying</h2><p>Tap the customer's words in step 2 and your plan builds here.</p>`;}
+ else{
+  let warn="";
+  if(crossed&&raw<4)warn=`<div class="warn">You've hit the Switch Line early. They're convinced but stuck, so stop pitching and start de-risking.</div>`;
+  else if(ahead)warn=`<div class="warn">Late-stage questions without real buy-in. Go back and tailor the business case before you offer safety nets.</div>`;
+  else if(!s.j&&S.stall&&!S.buyin)warn=`<div class="warn">Stalling without buy-in is comfort, not fear. Sharpen the insight and raise the cost of doing nothing.</div>`;
+  v.innerHTML=`<small>${who} · Stage ${s.n}: ${s.name}</small><h2>${s.play}</h2><p>${s.goal}</p>${warn}`;
+ }
+ const src=ahead?STAGES[1]:s;
+ $("actions").innerHTML=st?src.act.map(a=>`<li>${a}</li>`).join(""):"<li>Tap at least one thing the customer is saying.</li>";
+ $("questions").innerHTML=st?src.q.map(a=>`<li>"${a}"</li>`).join(""):"<li>Questions appear once a stage is set.</li>";
+ $("share").innerHTML=(st?src.share:["donning","gloves"]).map(link).join("");
+
+ const vals=HABITS.map(h=>S.h[h.k]||0),rated=vals.filter(Boolean).length;
+ const pct=rated?Math.round(vals.reduce((a,b)=>a+b,0)/(HABITS.length*3)*100):0;
+ $("hScore").textContent=rated?pct+"%":"–";
+ $("hBar").style.width=pct+"%";$("hBar").style.background=pct>=75?"var(--green)":pct>=55?"var(--blue)":"var(--orange)";
+ $("hLabel").textContent=rated?`Account habits: ${pct>=75?"strong":pct>=55?"steady":"at risk"}${rated<HABITS.length?` (${rated} of ${HABITS.length} rated)`:""}`:"Rate your account habits to see this";
+ const low=HABITS.map((h,i)=>({h,v:vals[i]})).filter(x=>x.v&&x.v<3).sort((a,b)=>a.v-b.v).slice(0,2);
+ $("moves").innerHTML=low.length?low.map(x=>`<div class="mv"><strong>${x.h.mv}</strong><span>${x.h.d}</span></div>`).join(""):`<div class="mv"><strong>${rated?"Habits are strong":"Rate your habits"}</strong><span>${rated?"Keep the rhythm. Use the time to bring a second insight or add another relationship.":"Your two weakest habits show up here as priority moves."}</span></div>`;
+ return {st,s:src,low,pct,rated,ahead};
+}
+function upd(){save();render()}
+
+document.addEventListener("click",e=>{
+ const tb=e.target.closest(".st");
+ if(tb){const i=+tb.dataset.st;F=F&&F.t==="st"&&F.i===i?null:{t:"st",i};return render()}
+ if(e.target.closest("#swBtn")){F=F&&F.t==="sw"?null:{t:"sw"};return render()}
+ const c=e.target.closest(".chip");
+ if(c){const g=c.dataset.s,i=+c.dataset.g,on=!S.sig.includes(g);S.sig=on?[...S.sig,g]:S.sig.filter(x=>x!==g);
+  F=on?{t:"sig",i,g}:null;return upd()}
+ const t=e.target.closest(".tog");
+ if(t){S[t.id]=!S[t.id];return upd()}
+ const bu=e.target.closest(".bulb");
+ if(bu){const k=bu.dataset.b;F=F&&F.t==="help"&&F.k===k?null:{t:"help",k};return render()}
+ const b=e.target.closest(".seg button");
+ if(b){const k=b.parentElement.dataset.k,v=+b.dataset.v;S.h[k]=S.h[k]===v?0:v;return upd()}
+});
+["dn","ds","commit"].forEach(id=>$(id).addEventListener("input",e=>{S[id]=e.target.value;save();if(id!=="commit")render()}));
+$("reset").addEventListener("click",()=>{S={dn:"",ds:"",sig:[],buyin:false,stall:false,h:{},commit:""};F=null;upd();window.scrollTo({top:0,behavior:"smooth"})});
+$("copy").addEventListener("click",async()=>{
+ const r=render();
+ if(!r.st){$("msg").textContent="Tap a customer signal first";return}
+ const lines=[`DEAL PULSE CHECK: ${S.dn||"Customer"}${S.ds?" (champion: "+S.ds+")":""}`,`Stage ${r.ahead?"2 (re-tailor)":r.st}: ${r.s.play}`,`Account habits: ${r.rated?r.pct+"%":"not rated"}`,"","NEXT MOVES",...r.s.act.map((a,i)=>`${i+1}. ${a}`),"","QUESTIONS TO ASK",...r.s.q.map((a,i)=>`${i+1}. "${a}"`),"","BRING THIS TO THE CUSTOMER",...r.s.share.map(k=>`- ${L[k][0]}: ${L[k][2]}`),"","KEEP IT ALIVE",...(r.low.length?r.low.map(x=>`- ${x.h.mv}: ${x.h.d}`):["- Keep the rhythm"]),"",`MY ONE MOVE THIS WEEK: ${S.commit||"(add one)"}`];
+ try{await navigator.clipboard.writeText(lines.join("\n"));$("msg").textContent="Copied"}catch(err){$("msg").textContent="Copy blocked here, select and copy instead"}
+ setTimeout(()=>$("msg").textContent="",2500);
+});
+render();
+}
+</script>
+</body>
+</html>
